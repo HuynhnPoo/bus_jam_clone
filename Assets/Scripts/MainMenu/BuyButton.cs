@@ -5,14 +5,24 @@ using UnityEngine;
 public class BuyButton : ButtonBase
 {
     //private PowerUpBase powerUp;
-    [SerializeField] private PowerupItemSO powerupItemSO;
+    [SerializeField] private PowerupItemSO _powerupItemSO;
 
-    [SerializeField] private ShopManager shopManager;
+    [SerializeField] private ShopManager _shopManager;
+
+
+    private void OnEnable()
+    {
+        this._shopManager = GetComponentInParent<ShopManager>(true);
+    }
+    public void SetPowerupSO(PowerupItemSO powerupItemSO)
+    {
+        this._powerupItemSO = powerupItemSO;
+    }
 
     protected override void OnClick()
     {
         // powerUp.AddQuantity();
-        shopManager.Buy(powerupItemSO);
+        this._shopManager.Buy(_powerupItemSO);
     }
 
 

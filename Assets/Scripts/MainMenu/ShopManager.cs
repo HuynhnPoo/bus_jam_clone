@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,10 +26,18 @@ public class ShopManager : MonoBehaviour
         OtherPanel.SetActive(!isItemPanel);
     }
 
-   public void Buy(PowerupItemSO item)
+    public void Buy(PowerupItemSO item)
     {
-        int currentQuantity = PlayerPrefs.GetInt(item.BoostType.ToString(), 0);
-        PlayerPrefs.SetInt(item.BoostType.ToString(), currentQuantity+item.amount);
+        int currentQuantity = PlayerPrefs.GetInt(item.BoostType.ToString(), 0); //lấy sô lượng hiện tại
+        if (currentQuantity > 5 || GameManager.Instance.totalCoin < item.price)
+        {
+            Debug.LogWarning("<color=yellow> lỗi có thể số lượng đầy hoặc không đủ tiền " + currentQuantity + "</color>"); return;
+        }// nếu mà quấ  5 thì sẽ dung lại
+
+        GameManager.Instance.totalCoin -= item.price;
+        PlayerPrefs.SetInt(Constans.coinSaveKey, GameManager.Instance.totalCoin);
+
+        PlayerPrefs.SetInt(item.BoostType.ToString(), currentQuantity + item.amount); //tăng số lượng
         PlayerPrefs.Save();
 
         Debug.Log("mua vat pham thanh cong");

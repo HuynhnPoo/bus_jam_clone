@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -24,6 +24,8 @@ public class ItemDisplayInfo : MonoBehaviour
     [SerializeField] private TextMeshProUGUI quantityText;
     [SerializeField] private Image image;
 
+    private BuyButton _buyButton;
+
     private void Awake()
     {
         //foreach (var item in transform) 
@@ -36,6 +38,8 @@ public class ItemDisplayInfo : MonoBehaviour
         buyText = this.transform.GetChild(0).GetChild(0).GetComponent<TextMeshProUGUI>();
         quantityText = this.transform.GetChild(2).GetComponent<TextMeshProUGUI>();
         image = this.transform.GetChild(1).GetComponent<Image>();
+
+        _buyButton= GetComponentInChildren<BuyButton>();
     }
 
     private void OnEnable()
@@ -43,6 +47,8 @@ public class ItemDisplayInfo : MonoBehaviour
         buyText.SetText(itemSO.price.ToString());
         quantityText.SetText(PlayerPrefs.GetInt(itemSO.BoostType.ToString(), 0).ToString());
         image.sprite = itemSO.imgPowerup;
+
+        _buyButton.SetPowerupSO(itemSO); // gắn giá trị powerup so cho tường item
     }
     // Start is called before the first frame update
     void Start()

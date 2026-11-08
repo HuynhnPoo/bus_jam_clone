@@ -20,9 +20,10 @@ public class GameManager : SingletonBase<GameManager>
     // public static bool NewGame { get; set; } = true;
     public int LevelIndex { set; get; } = 0;
 
-    public int ReachedCoin { set; get; } = 0;
-    public int curentCoin { set; get; } = 0;
-    public int totalCoin { set; get; } = 0;
+   // [Header("system coin")]
+    public int ReachedCoin { set; get; } = 0; //  sửa lí khi dat được khi kêt thúc game
+    public int curentCoin { set; get; } = 0; //  hiển thị trong
+    public int totalCoin { set; get; } = 0; // tông vôit
     public int curentLevel { set; get; } = 0;
 
     //  public int totalLevel { set; get; } =
