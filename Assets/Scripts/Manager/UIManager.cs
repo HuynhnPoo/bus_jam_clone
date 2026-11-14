@@ -1,3 +1,4 @@
+﻿using DG.Tweening;
 using DG.Tweening.Core;
 using System;
 using System.Collections;
@@ -8,15 +9,20 @@ using UnityEngine.UI;
 
 public class UIManager : SingletonBase<UIManager>
 {
-    [SerializeField] private GameObject pausePanelGO;
+    [SerializeField] private GameObject firstUIGO;
     [SerializeField] private GameObject second_UIGO;
 
     [SerializeField] private GameObject thirdUI_GO;
-    public GameObject PausePanelGO => pausePanelGO;
+    public GameObject FirstUIGO => firstUIGO;
     public GameObject Second_UIGO => second_UIGO;
     public GameObject ThirdUI_GO => thirdUI_GO;
 
     [SerializeField] private GameObject playGame;
+
+
+    private RectTransform firstRectTrans;
+    private RectTransform secondRectTrans;
+    private RectTransform thirdRectTrans;
 
     public enum SceneType
     {
@@ -31,16 +37,21 @@ public class UIManager : SingletonBase<UIManager>
 
         EventManager.Subscribe(EventGameType.Pause, Pause); // dang ki event pause
         EventManager.Subscribe(EventGameType.Resume, Resume); // dang ki event reumse
-     
-        EventManager.Subscribe(EventGameType.GameOver, ShowResultGame); // dang ki event pause
-        EventManager.Subscribe(EventGameType.GameWon,ShowResultGame); // dang ki event reumse
 
-        EventManager.Subscribe(EventGameType.GameWon,ActiveNextLevel); // dang ki event reumse
+        EventManager.Subscribe(EventGameType.GameOver, ShowResultGame); // dang ki event pause
+        EventManager.Subscribe(EventGameType.GameWon, ShowResultGame); // dang ki event reumse
+
+        EventManager.Subscribe(EventGameType.GameWon, ActiveNextLevel); // dang ki event reumse
     }
 
     private void OnSceneLoad(Scene scene, LoadSceneMode mode)
     {
         //    Debug.Log("load sscen thanh cong");
+        if (scene.name == SceneType.GamePlay.ToString())
+        {
+            firstRectTrans = firstUIGO.transform.GetChild(0).GetComponent<RectTransform>();
+            secondRectTrans = second_UIGO.transform.GetChild(0).GetComponent<RectTransform>();
+        } 
     }
     private void OnDisable()
     {
@@ -50,21 +61,17 @@ public class UIManager : SingletonBase<UIManager>
 
         EventManager.UnSubscribe(EventGameType.GameOver, ShowResultGame); // dang ki event pause
         EventManager.UnSubscribe(EventGameType.GameWon, ShowResultGame); // dang ki event reumse
-     
+
         EventManager.UnSubscribe(EventGameType.GameWon, ActiveNextLevel); // dang ki event reumse
     }
 
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            SceneManager.LoadScene(SceneType.MainMenu.ToString());
-        }
     }
-    public void Setup(GameObject pausePanelGO = null, GameObject statusPanelGO = null,GameObject thirdUI_GO=null)
+    public void Setup(GameObject pausePanelGO = null, GameObject statusPanelGO = null, GameObject thirdUI_GO = null)
     {
-        this.pausePanelGO = pausePanelGO;
+        this.firstUIGO = pausePanelGO;
         this.second_UIGO = statusPanelGO;
         this.thirdUI_GO = thirdUI_GO;
 
@@ -75,13 +82,31 @@ public class UIManager : SingletonBase<UIManager>
         SceneManager.LoadScene(sceneType.ToString());
     }
 
-    public void Pause() => PausePanelGO.SetActive(true);
+    public void Pause()
+    {
+        firstUIGO.SetActive(true);
+        firstRectTrans?.ShowPopup(0.5f, Ease.Unset); // thực hiên di chuyên an
+    }
 
 
-    public void Resume() => PausePanelGO.SetActive(false);
+    public void Resume()
+    {
+        firstRectTrans?.HidePopup(0.5f, Ease.OutBounce, () =>
+        {
+            firstUIGO.SetActive(false);
+        });
+    }
 
     public void ShowResultGame()
-    { this.second_UIGO.SetActive(true); }
+    {
+        second_UIGO.SetActive(true);
+        secondRectTrans?.ShowPopup(0.5f, Ease.Unset);
+    }
+
+    public void hideResultsGame(Action onComplete)
+    {
+        secondRectTrans?.HidePopup(0.5f, Ease.Unset, onComplete);
+    }
 
     public void ActiveNextLevel()
     { if (GameManager.isWon) this.thirdUI_GO.SetActive(true); }

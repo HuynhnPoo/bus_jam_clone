@@ -18,5 +18,12 @@ public static class Constans
     public static string coinKeyPool = "CoinPool";
     public static string gameOverKey = "Game Over!";
     public static string gameWonKey = "Win";
+
+    // =============== sound=======
+
+    public static string win_SFX = "Win_SFX";
+    public static string lose_SFX = "Lose_SFX";
+    public static string click_SFX = "Click_SFX";
+
   
 }

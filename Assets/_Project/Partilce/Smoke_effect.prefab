@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4017245483108810405}
   - component: {fileID: 2796596543461103891}
   m_Layer: 0
-  m_Name: Smoke_effect
+  m_Name: smoke_effect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 659815145439445572}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 497.42, y: 900.98773, z: 44.723446}
+  m_LocalPosition: {x: 497.105, y: 900.98773, z: 44.723446}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -116,17 +116,23 @@ public class Board
         }
     }
 
-    public Vector3 GetPositionWorld(int x, int y)
+    public Vector3 GetPositionWorld(float x, float y)
     {
         float step = cellSize + spacing;
-        float offsetX = (width - 1) * step / 2;
-        float offsetY = (height - 1) * step / 2;
-        int flippedY = (height - 1) - y;
+        float offsetX = (width - 1) * step / 2f;
+        float offsetY = (height - 1) * step / 2f;
+        float flippedY = (height - 1) - y;
 
         return new Vector3(x * step - offsetX, flippedY * step - offsetY);
     }
 
-
+    public Vector3 GetVehicleCenterWorld(VehicleState v)
+    {
+        Vector3Int back = -GameMechanics.ToDelta(v.direction);
+        float k = (v.length - 1) * 0.5f;
+        return GetPositionWorld(v.position.x + back.x * k,
+                                v.position.y + back.y * k);
+    }
 
     public bool CheckIfPathIsClear(VehicleState v)
     {

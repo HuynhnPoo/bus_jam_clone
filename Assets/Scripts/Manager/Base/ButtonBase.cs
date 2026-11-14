@@ -19,7 +19,8 @@ public abstract class ButtonBase : MonoBehaviour
 
     protected virtual void AddListener()
     {
-        this.button.onClick.AddListener(this.OnClick); 
+        this.button.onClick.AddListener(this.OnClick);
+        SoundManager.Instance.PlaySfx(Constans.click_SFX);
     }
     protected abstract void OnClick();
 }

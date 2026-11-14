@@ -36,10 +36,12 @@ public class SwitcheToggle : MonoBehaviour
         posCheckMark.anchoredPosition = newPos;
 
         backgoundImg.sprite = isOn ? onSprite : offSprite;
-    }
-    // Update is called once per frame
-    void Update()
-    {
+
+#if UNITY_ANDROID || UNITY_IOS
+       if (isOn)
+            Handheld.Vibrate();  //bật rung 
+#endif
 
     }
+    
 }

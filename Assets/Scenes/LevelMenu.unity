@@ -582,6 +582,67 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   button: {fileID: 0}
   isQuitApp: 0
+--- !u!1001 &422904927
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 659815145439445572, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_Name
+      value: smoke_effect (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 659815145439445572, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 497.973
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 900.98773
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 44.723446
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
 --- !u!1 &458625666
 GameObject:
   m_ObjectHideFlags: 0
@@ -4664,11 +4725,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 659815145439445572, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
       propertyPath: m_Name
-      value: Particle System (1)
+      value: smoke_effect
+      objectReference: {fileID: 0}
+    - target: {fileID: 659815145439445572, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 497.42
+      value: 497.105
       objectReference: {fileID: 0}
     - target: {fileID: 3418413996140859862, guid: 33b99bd533b5b034c896b7f09d2b07ad, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4722,3 +4787,4 @@ SceneRoots:
   - {fileID: 3575754937210296179}
   - {fileID: 3601052457443218099}
   - {fileID: 6628945617349550704}
+  - {fileID: 422904927}

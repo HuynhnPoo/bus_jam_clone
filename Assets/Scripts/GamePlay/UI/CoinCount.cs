@@ -1,4 +1,4 @@
-using JetBrains.Annotations;
+﻿using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,13 +6,14 @@ using UnityEngine;
 public class CoinCount : MonoBehaviour
 {
     int startCoin = 0;
-    float delayTime = 0.1f;
+    //  int startCoin = 0;
 
-
+    //float delayPerCoin;
+    [SerializeField] private float coinsPerSecond = 25f;
 
     [Header("time")]
-    float totalDuration = 2f;
-    float elapsedTime = 0f;
+    float currentDisplayedCoin = 0f;
+    int lastAddedCoin = 0;
 
     private CoinSpawner coinSpawner;
     // Start is called before the first frame update
@@ -27,37 +28,40 @@ public class CoinCount : MonoBehaviour
 
     IEnumerator CountCoinRoutine()
     {
-        while (elapsedTime < totalDuration)
+        int targetCoins = GameManager.Instance.ReachedCoin;
+
+        //if (targetCoins <= 0)
+        //{
+        //    FinishCounting();
+        //    yield break;
+        //}
+
+       
+
+        // Vòng lặp chạy cho đến khi giá trị hiển thị đạt targetCoins
+        while (lastAddedCoin < targetCoins)
         {
-            elapsedTime += Time.deltaTime;
-            float progress = elapsedTime / totalDuration;
-            int currentCoinValue = Mathf.RoundToInt(Mathf.Lerp(startCoin, GameManager.Instance.ReachedCoin, progress));
+            // Tăng giá trị dựa trên tốc độ cố định coinsPerSecond
+            currentDisplayedCoin = Mathf.MoveTowards(currentDisplayedCoin, targetCoins, coinsPerSecond * Time.deltaTime);
 
-            int coinDelta = currentCoinValue - startCoin;
-            if (coinDelta > 0)
+            int currentIntCoin = Mathf.FloorToInt(currentDisplayedCoin);
+            int delta = currentIntCoin - lastAddedCoin;
+
+            if (delta > 0)
             {
-                GameMechanics.Add(coinDelta);
-                startCoin = currentCoinValue;
+                GameMechanics.Add(delta); // Cộng phần chênh lệch vào UI/Mechanics
+                lastAddedCoin = currentIntCoin;
             }
-            // Debug.Log(1);
-            // startCoin++;
 
-            yield return null;
+            yield return null; // Chạy mượt theo từng khung hình (FPS)
         }
 
-        //int remainingDelta = GameManager.Instance.ReachedCoin - startCoin;
-        //if(remainingDelta > 0)
-        //{
-        //    GameMechanics.Add(-remainingDelta);
-        //    startCoin = GameManager.Instance.ReachedCoin;
-        //}
-        coinSpawner.Spawn();
+        coinSpawner?.Spawn();
 
         GameManager.Instance.totalCoin += GameManager.Instance.ReachedCoin;
         PlayerPrefs.SetInt(Constans.coinSaveKey, GameManager.Instance.totalCoin);
         PlayerPrefs.Save();
-
     }
-
-
 }
+
+

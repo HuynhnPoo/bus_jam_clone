@@ -11,11 +11,11 @@ public class NewGameBtn : ButtonBase
      //s   Debug.Log(UIManager.Instance.PausePanelGO.name + "la tên game đọc bật lên");
         if (GameManager.NewGame)
         {
-            UIManager.Instance.PausePanelGO.SetActive(false);
+            UIManager.Instance.FirstUIGO.SetActive(false);
         }
         else
         {
-            UIManager.Instance.PausePanelGO.SetActive(true);
+            UIManager.Instance.FirstUIGO.SetActive(true);
         }
     }
     protected override void OnClick()

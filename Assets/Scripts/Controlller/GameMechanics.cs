@@ -164,6 +164,7 @@ public static class GameMechanics
 
     private static Transform GetNextAvailableSlot(GameObject vehicleObj, Transform[] whiteSlots, GameObject[] slotOccupants)
     {
+        Debug.Log("hien thi"+whiteSlots+" 1 "+slotOccupants);
         int count = Mathf.Min(whiteSlots.Length, slotOccupants.Length);
         for (int i = 0; i < count; i++)
         {

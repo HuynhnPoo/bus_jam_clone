@@ -6,9 +6,9 @@ public class RestartBtn : ButtonBase
 {
     protected override void OnClick()
     {
-     
-        UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
+        UIManager.Instance.hideResultsGame(() =>
+        {
+            UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
+        });
     }
-
-  
 }

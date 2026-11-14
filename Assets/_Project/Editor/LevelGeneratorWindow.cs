@@ -7,8 +7,12 @@ public class LevelGeneratorWindow : EditorWindow
     int gridWidth = 6;
     int gridHeight = 6;
     int vehicleCount = 8;
-    int minCapacity = 4;
-    int maxCapacity = 8;
+
+    int minVehicleLength = 1;
+    int maxVehicleLength = 3;
+
+    // --- ĐÃ THÊM: Biến chỉnh scale chung cho toàn bộ xe trong cửa sổ Generator ---
+    float globalVehicleScale = 1.0f;
 
     public int levelIndex = 1;
     public int time = 60;
@@ -19,7 +23,6 @@ public class LevelGeneratorWindow : EditorWindow
     LevelData previewData;
     bool isSolvable;
 
-    // Window: capacity xe được chọn tay (không auto theo length) -> truyền null
     VehicleGridPanel panel;
 
     [MenuItem("Tools/CarJam/Level Generator")]
@@ -30,9 +33,7 @@ public class LevelGeneratorWindow : EditorWindow
 
     private void OnEnable()
     {
-        // panel = new VehicleGridPanel(autoCapacityFromLength: null);
         panel = new VehicleGridPanel(VehicleCapacityRules.GetCapacity);
-
         panel.OnChanged += HandleChanged;
     }
 
@@ -50,8 +51,16 @@ public class LevelGeneratorWindow : EditorWindow
         gridWidth = EditorGUILayout.IntField("Grid Width", gridWidth);
         gridHeight = EditorGUILayout.IntField("Grid Height", gridHeight);
         vehicleCount = EditorGUILayout.IntSlider("Vehicle Count", vehicleCount, 2, 30);
-        //minCapacity = EditorGUILayout.IntSlider("Min Capacity", minCapacity, 5, 20);
-        //maxCapacity = EditorGUILayout.IntSlider("Max Capacity", maxCapacity, minCapacity, 25);
+
+        EditorGUILayout.Space(5);
+        GUILayout.Label("Kích thước xe (Vehicle Length)", EditorStyles.boldLabel);
+        minVehicleLength = EditorGUILayout.IntSlider("Min Length", minVehicleLength, 1, 3);
+        maxVehicleLength = EditorGUILayout.IntSlider("Max Length", maxVehicleLength, minVehicleLength, 3);
+
+        // --- ĐÃ THÊM VỊ TRÍ NÀY: Thanh trượt Vehicle Scale trên giao diện cửa sổ Generator ---
+        EditorGUILayout.Space(5);
+        GUILayout.Label("Tỷ lệ Scale xe", EditorStyles.boldLabel);
+        globalVehicleScale = EditorGUILayout.Slider("Vehicle Scale (X,Y,Z)", globalVehicleScale, 0.2f, 2.0f);
 
         EditorGUILayout.Space(10);
         GUILayout.Label("Thông tin file", EditorStyles.boldLabel);
@@ -93,7 +102,8 @@ public class LevelGeneratorWindow : EditorWindow
     void GeneratePreview()
     {
         var generator = new LevelGenerator();
-        generator.Setup(gridWidth, gridHeight, vehicleCount, minCapacity, maxCapacity);
+        // Truyền globalVehicleScale vào Setup để gán vào asset được tạo ra
+        generator.Setup(gridWidth, gridHeight, vehicleCount, minVehicleLength, maxVehicleLength, globalVehicleScale);
 
         int attempts = 0;
         LevelData data;
@@ -137,8 +147,7 @@ public class LevelGeneratorWindow : EditorWindow
     void GenerateBatch(int count)
     {
         var generator = new LevelGenerator();
-        generator.Setup(gridWidth, gridHeight, vehicleCount, minCapacity, maxCapacity);
-
+        generator.Setup(gridWidth, gridHeight, vehicleCount, minVehicleLength, maxVehicleLength, globalVehicleScale);
         int savedCount = 0;
 
         for (int i = 0; i < count; i++)

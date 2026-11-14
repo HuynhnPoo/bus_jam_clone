@@ -1,3 +1,4 @@
+﻿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,7 @@ public class HanderUIPanelBtn : ButtonBase
     public enum PanelType { Setting, Shop }
     public PanelType panel;
     private GameObject panelGO;
+    private RectTransform panelRectTrans;
 
     protected override void OnClick()
     {
@@ -24,13 +26,18 @@ public class HanderUIPanelBtn : ButtonBase
     void StatusButton(GameObject GO)
     {
         panelGO = GO;
+        panelRectTrans = panelGO.transform.GetChild(0).GetComponent<RectTransform>();
         if (panelGO.activeSelf)
         {
-            panelGO.SetActive(false);
+            panelRectTrans.HidePopup(0.5f, Ease.Flash, () =>
+            {
+                panelGO.SetActive(false);
+            });
         }
         else
         {
             panelGO.SetActive(true);
+            panelRectTrans.ShowPopup(0.5f); // thực hiện bật popup
         }
     }
 

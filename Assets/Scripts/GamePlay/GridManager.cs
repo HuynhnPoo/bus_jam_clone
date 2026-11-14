@@ -34,7 +34,7 @@ public class GridManager : MonoBehaviour
     public GameObject[] slotOccupants { private set; get; }
     public LevelManager levelManager {  set; get; }
 
-    public Vector3 posFirtsPerson;
+   public Vector3 posFirtsPerson;
 
     private void Awake()
     {
@@ -47,6 +47,8 @@ public class GridManager : MonoBehaviour
         levelManager= GetComponent<LevelManager>();
 
         slotOccupants = new GameObject[whiteSlots.Length];
+        Debug.Log("hien thi " + whiteSlots.Length);
+        Debug.Log("hien thi 1");
         posFirtsPerson = holderPerson.transform.position;
 
     }
@@ -85,14 +87,17 @@ public class GridManager : MonoBehaviour
     private void SpawnGrid()
     {
         if (tilePrefab == null) return;
-
+        float scale = levelData != null ? levelData.vehicleScale : 1;
         foreach (var vehical in Board.vehicles)
         {
-            Vector3 posSpawn = Board.GetPositionWorld(vehical.position.x, vehical.position.y);// sinh ra 
+            Vector3 posSpawn = Board.GetVehicleCenterWorld(vehical);// sinh ra 
             Quaternion quaternion = GameMechanics.GetRotationWorld(vehical.direction);// xaoy đâu xe
 
             GameObject obj = Instantiate(tilePrefab[vehical.length - 1], posSpawn, quaternion);
             obj.name = $"vehical {vehical.id}";
+            obj.transform.localScale=new Vector3(scale, scale, scale);
+
+            obj.transform.SetParent(holderVehical);
 
             VisualVehical visualVehical = obj.GetComponentInChildren<VisualVehical>();
          //   Debug.Log("gameobject được sinh ra là"+ obj+"null: "+ visualVehical);

@@ -68,8 +68,11 @@ public class GameManager : SingletonBase<GameManager>
             Time.timeScale = 1;
 
             CanPause = false;
-            gridManager = FindFirstObjectByType<GridManager>();
+            isGameOver = false;
+            isWon = false;
+            curentCoin = 0;
 
+            gridManager = FindFirstObjectByType<GridManager>();
         }
 
         originalCameraPos = Camera.main.transform.localPosition;

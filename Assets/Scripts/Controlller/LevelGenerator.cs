@@ -8,7 +8,9 @@ public class LevelGenerator
     private List<VehicleData> vehicles;
     private List<PersonGroupData> personGroups;
 
-    private const int MaxVehicleLength = 3;
+    private int minVehicleLength = 1;
+    private int maxVehicleLength = 3;
+    private float targetScale = 1.0f;
 
     private class Seg
     {
@@ -20,10 +22,13 @@ public class LevelGenerator
     private List<Seg> segs;
     private int[,] owner; // Trạng thái chiếm ô trên lưới (-1 là trống)
 
-    public void Setup(int gridWidth, int gridHeight, int vCount, int minCap, int maxCap)
+    public void Setup(int gridWidth, int gridHeight, int vCount, int minLen, int maxLen, float globalScale)
     {
         width = Mathf.Max(2, gridWidth);
         height = Mathf.Max(2, gridHeight);
+        minVehicleLength = Mathf.Clamp(minLen, 1, 3);
+        maxVehicleLength = Mathf.Clamp(maxLen, minVehicleLength, 3);
+        targetScale = globalScale;
     }
 
     public LevelData GenerateLevelData(int levelIndex)
@@ -39,6 +44,7 @@ public class LevelGenerator
         data.width = width;
         data.height = height;
         data.levelIndex = levelIndex;
+        data.vehicleScale = targetScale;
         data.vehicles = vehicles;
         data.personGroups = personGroups;
         data.cellSize = 28f;
@@ -65,7 +71,7 @@ public class LevelGenerator
             if (owner[start.x, start.y] != -1) continue;
 
             bool horizontal = Random.value < 0.5f;
-            int wantLen = Random.Range(1, MaxVehicleLength + 1);
+            int wantLen = Random.Range(minVehicleLength, maxVehicleLength + 1);
             Vector3Int step = horizontal ? Vector3Int.right : Vector3Int.up;
 
             var s = new Seg { horizontal = horizontal };
@@ -78,7 +84,11 @@ public class LevelGenerator
                 s.cells.Add(c);
                 owner[c.x, c.y] = idx;
             }
-            segs.Add(s);
+
+            if (s.cells.Count > 0)
+            {
+                segs.Add(s);
+            }
         }
     }
 
@@ -157,6 +167,7 @@ public class LevelGenerator
         }
         return true;
     }
+
     private bool SplitRandomLongSegment()
     {
         var longOnes = segs.Select((s, i) => new { s, i })
@@ -180,6 +191,7 @@ public class LevelGenerator
         }
         return true;
     }
+
     private void GenerateBalancedPeople()
     {
         personGroups = new List<PersonGroupData>();
@@ -187,12 +199,9 @@ public class LevelGenerator
 
         foreach (var v in vehicles)
         {
-            // QUAN TRỌNG: Tổng số người thuộc xe này PHẢI BẰNG CHÍNH XÁC v.capacity 
-            // để xe có thể chở hết người và rời đi, không bị kẹt hay thừa người.
             int remainingCapacity = v.capacity;
             Vector3Int waitSlot = GameMechanics.GetWaitSlot(v.gridPostion, v.direction, width, height);
 
-            // Chia capacity thành các nhóm người nhỏ hơn (ví dụ: nhóm 4, 6, 8)
             while (remainingCapacity > 0)
             {
                 int groupCount;
@@ -206,11 +215,9 @@ public class LevelGenerator
                 else
                     groupCount = remainingCapacity;
 
-                // Đảm bảo luôn là số chẵn
                 if (groupCount % 2 != 0)
                     groupCount = Mathf.Max(2, groupCount - 1);
 
-                // Nhóm cuối cùng gom nốt phần còn lại để khớp hoàn toàn capacity của xe
                 if (remainingCapacity - groupCount < 4 && remainingCapacity - groupCount > 0)
                 {
                     groupCount = remainingCapacity;

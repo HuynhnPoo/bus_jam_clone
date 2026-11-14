@@ -23,6 +23,8 @@ public class LevelData : ScriptableObject
     [Header("level config")]
     public int levelIndex=1;
     public int time=60;
+    public float vehicleScale = 1.0f;
+
     public DifficultyType difficulty= DifficultyType.Easy;
 
     [Header("vehicle data")]
