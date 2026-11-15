@@ -581,8 +581,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -635,6 +635,7 @@ GameObject:
   - component: {fileID: 55270469}
   - component: {fileID: 55270471}
   - component: {fileID: 55270470}
+  - component: {fileID: 55270472}
   m_Layer: 5
   m_Name: Image (5)
   m_TagString: Untagged
@@ -702,6 +703,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 55270468}
   m_CullTransparentMesh: 1
+--- !u!114 &55270472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55270468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf5522f672cc844aa87d335f8a8c66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indexDay: 5
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  textDay: {fileID: 0}
+  textAmount: {fileID: 0}
+  spriteIcon: {fileID: 0}
 --- !u!1 &77368665
 GameObject:
   m_ObjectHideFlags: 0
@@ -2728,8 +2746,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -2862,8 +2880,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -3917,8 +3935,9 @@ GameObject:
   m_Component:
   - component: {fileID: 432252976}
   - component: {fileID: 432252977}
+  - component: {fileID: 432252978}
   m_Layer: 5
-  m_Name: GameObject
+  m_Name: panel_dailylogin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3970,6 +3989,20 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &432252978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432252975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d8a641bcc74e0941bac9a16954757ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  claimButton: {fileID: 2026847054}
 --- !u!1 &433574080
 GameObject:
   m_ObjectHideFlags: 0
@@ -6518,6 +6551,7 @@ GameObject:
   - component: {fileID: 839271065}
   - component: {fileID: 839271067}
   - component: {fileID: 839271066}
+  - component: {fileID: 839271068}
   m_Layer: 5
   m_Name: Image (4)
   m_TagString: Untagged
@@ -6585,6 +6619,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 839271064}
   m_CullTransparentMesh: 1
+--- !u!114 &839271068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839271064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf5522f672cc844aa87d335f8a8c66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indexDay: 4
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  textDay: {fileID: 0}
+  textAmount: {fileID: 0}
+  spriteIcon: {fileID: 0}
 --- !u!1 &843233432
 GameObject:
   m_ObjectHideFlags: 0
@@ -8309,8 +8360,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -10548,6 +10599,7 @@ GameObject:
   - component: {fileID: 1246078237}
   - component: {fileID: 1246078239}
   - component: {fileID: 1246078238}
+  - component: {fileID: 1246078240}
   m_Layer: 5
   m_Name: Image (1)
   m_TagString: Untagged
@@ -10615,6 +10667,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1246078236}
   m_CullTransparentMesh: 1
+--- !u!114 &1246078240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246078236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf5522f672cc844aa87d335f8a8c66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indexDay: 1
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  textDay: {fileID: 0}
+  textAmount: {fileID: 0}
+  spriteIcon: {fileID: 0}
 --- !u!1 &1251461865
 GameObject:
   m_ObjectHideFlags: 0
@@ -10744,6 +10813,7 @@ GameObject:
   - component: {fileID: 1256228176}
   - component: {fileID: 1256228178}
   - component: {fileID: 1256228177}
+  - component: {fileID: 1256228179}
   m_Layer: 5
   m_Name: Image (2)
   m_TagString: Untagged
@@ -10811,6 +10881,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1256228175}
   m_CullTransparentMesh: 1
+--- !u!114 &1256228179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1256228175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf5522f672cc844aa87d335f8a8c66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indexDay: 2
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  textDay: {fileID: 0}
+  textAmount: {fileID: 0}
+  spriteIcon: {fileID: 0}
 --- !u!1 &1271060464
 GameObject:
   m_ObjectHideFlags: 0
@@ -13378,8 +13465,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -13971,8 +14058,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -15707,6 +15794,7 @@ GameObject:
   - component: {fileID: 1847544052}
   - component: {fileID: 1847544054}
   - component: {fileID: 1847544053}
+  - component: {fileID: 1847544055}
   m_Layer: 5
   m_Name: Image (3)
   m_TagString: Untagged
@@ -15774,6 +15862,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1847544051}
   m_CullTransparentMesh: 1
+--- !u!114 &1847544055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847544051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf5522f672cc844aa87d335f8a8c66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indexDay: 3
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  textDay: {fileID: 0}
+  textAmount: {fileID: 0}
+  spriteIcon: {fileID: 0}
 --- !u!1 &1873246041
 GameObject:
   m_ObjectHideFlags: 0
@@ -16104,6 +16209,7 @@ GameObject:
   - component: {fileID: 1899935598}
   - component: {fileID: 1899935600}
   - component: {fileID: 1899935599}
+  - component: {fileID: 1899935601}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -16171,6 +16277,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1899935597}
   m_CullTransparentMesh: 1
+--- !u!114 &1899935601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899935597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf5522f672cc844aa87d335f8a8c66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indexDay: 0
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  textDay: {fileID: 0}
+  textAmount: {fileID: 0}
+  spriteIcon: {fileID: 0}
 --- !u!1 &1923024871
 GameObject:
   m_ObjectHideFlags: 0
@@ -17214,6 +17337,7 @@ GameObject:
   - component: {fileID: 1983984902}
   - component: {fileID: 1983984901}
   - component: {fileID: 1983984903}
+  - component: {fileID: 1983984904}
   m_Layer: 5
   m_Name: Image (6)
   m_TagString: Untagged
@@ -17288,7 +17412,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1983984899}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
@@ -17296,6 +17420,23 @@ MonoBehaviour:
   m_EffectColor: {r: 0.26415092, g: 0.026165891, b: 0.026165891, a: 1}
   m_EffectDistance: {x: 10, y: 10}
   m_UseGraphicAlpha: 1
+--- !u!114 &1983984904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1983984899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf5522f672cc844aa87d335f8a8c66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indexDay: 6
+  weekData: {fileID: 11400000, guid: 6ec9aa7cf4b4b9a459b02b1b1c6ded71, type: 2}
+  textDay: {fileID: 0}
+  textAmount: {fileID: 0}
+  spriteIcon: {fileID: 0}
 --- !u!1 &1985758891
 GameObject:
   m_ObjectHideFlags: 0
@@ -18170,8 +18311,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
