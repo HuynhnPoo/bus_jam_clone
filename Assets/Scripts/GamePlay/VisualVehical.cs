@@ -8,6 +8,7 @@ public class VehicleState
     public Color color;
     public int capacity;        // số người xe có thể chứa
     public int currentOccupied; // số người đã lên xe
+    public int colorKey;
     public int length;
     public Vector3Int position;
     public MoveDirection direction;

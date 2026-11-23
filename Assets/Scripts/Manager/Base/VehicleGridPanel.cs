@@ -3,25 +3,26 @@ using UnityEditor;
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using Random = UnityEngine.Random;
 
-// Gom toàn bộ phần "vẽ grid preview + thêm/sửa/xóa xe + sinh người theo capacity"
-// dùng chung cho cả LevelDataEditor (Inspector) và LevelGeneratorWindow (EditorWindow).
+// Vẽ grid preview + thêm/sửa/xóa xe + tự gom người theo màu (colorKey).
+// Dùng chung cho LevelDataEditor (Inspector) và LevelGeneratorWindow (EditorWindow).
 public class VehicleGridPanel
 {
+    private const int MaxColorKey = 5;      // = số màu trong Board.AvailableColors - 1
+    private const int MaxGroupSize = 20;
+
     public int selectedVehicleId = -1;
     public Vector3Int? pendingNewVehicleCell = null;
 
-    public Color newVehicleColor = Color.red;
+    public int newVehicleColorKey = 0;
     public int newVehicleLength = 2;
     public MoveDirection newVehicleDir = MoveDirection.Right;
     public int newVehicleCapacity = 4;
 
-    // Nếu khác null: capacity tự tính từ length (kiểu LevelDataEditor).
-    // Nếu null: cho phép người dùng tự chọn capacity bằng slider (kiểu LevelGeneratorWindow).
+    // Nếu khác null: capacity tự tính từ length.
+    // Nếu null: cho phép chọn capacity bằng slider.
     private readonly Func<int, int> autoCapacityFromLength;
 
-    // Gọi mỗi khi dữ liệu thay đổi để caller tự Repaint / SetDirty / verify solvable.
     public event Action OnChanged;
 
     public VehicleGridPanel(Func<int, int> autoCapacityFromLength = null)
@@ -30,6 +31,7 @@ public class VehicleGridPanel
         if (autoCapacityFromLength != null)
             newVehicleCapacity = autoCapacityFromLength(newVehicleLength);
     }
+
     public void DrawGridPreview(LevelData data, float visualMultiplier = 4f)
     {
         GUILayout.Label("Preview Grid (click ô để chọn/thêm xe)", EditorStyles.boldLabel);
@@ -62,7 +64,8 @@ public class VehicleGridPanel
                     editorCellSize, editorCellSize
                 );
 
-                var vehicleHere = data.vehicles.FirstOrDefault(v => IsVehicleAtCell(v, new Vector3Int(x, y, 0)));
+                var cell = new Vector3Int(x, y, 0);
+                var vehicleHere = data.vehicles.FirstOrDefault(v => IsVehicleAtCell(v, cell));
 
                 if (vehicleHere == null)
                 {
@@ -76,10 +79,11 @@ public class VehicleGridPanel
                     Color outlineColor = selected ? new Color(1f, 0.85f, 0f) : Color.white;
                     DrawVehicleOutline(cellRect, outlineColor, selected ? 4f : 2.5f);
 
-                    if (vehicleHere.gridPostion == new Vector3Int(x, y, 0))
+                    if (vehicleHere.gridPostion == cell)
                     {
                         var idStyle = new GUIStyle(EditorStyles.miniBoldLabel) { normal = { textColor = Color.white } };
-                        GUI.Label(new Rect(cellRect.x + 2, cellRect.y + 1, cellRect.width, 14), $"#{vehicleHere.vehicleId}", idStyle);
+                        GUI.Label(new Rect(cellRect.x + 2, cellRect.y + 1, cellRect.width, 14),
+                            $"#{vehicleHere.vehicleId} k{vehicleHere.colorKey}", idStyle);
 
                         DrawOutlinedArrow(
                             cellRect,
@@ -90,7 +94,6 @@ public class VehicleGridPanel
                     }
                 }
 
-                // --- Xử lý click chuột vào ô ---
                 if (e.type == EventType.MouseDown && e.button == 0 && cellRect.Contains(e.mousePosition))
                 {
                     if (vehicleHere != null)
@@ -100,7 +103,7 @@ public class VehicleGridPanel
                     }
                     else
                     {
-                        pendingNewVehicleCell = new Vector3Int(x, y, 0);
+                        pendingNewVehicleCell = cell;
                         selectedVehicleId = -1;
                     }
 
@@ -114,6 +117,28 @@ public class VehicleGridPanel
             DrawEditVehiclePanel(data);
         else if (pendingNewVehicleCell.HasValue)
             DrawAddVehiclePanel(data);
+
+        DrawColorSummary(data);
+    }
+
+    // ===== Bảng tóm tắt: mỗi màu có bao nhiêu chỗ ngồi / người / nhóm =====
+    private void DrawColorSummary(LevelData data)
+    {
+        if (data.vehicles.Count == 0) return;
+
+        EditorGUILayout.Space(8);
+        EditorGUILayout.LabelField("Tóm tắt theo màu (colorKey)", EditorStyles.boldLabel);
+
+        foreach (var key in data.vehicles.Select(v => v.colorKey).Distinct().OrderBy(k => k))
+        {
+            int seats = data.vehicles.Where(v => v.colorKey == key).Sum(v => v.capacity);
+            var groups = data.personGroups.Where(p => p.colorKey == key).ToList();
+            int people = groups.Sum(p => p.Count);
+            string detail = string.Join(", ", groups.Select(g => g.Count));
+            string status = seats == people ? "OK" : "LỆCH!";
+
+            EditorGUILayout.LabelField($"k{key}: chỗ={seats}, người={people} [{detail}] {status}");
+        }
     }
 
     private void DrawOutlinedArrow(Rect rect, string symbol, int fontSize, Color textColor)
@@ -125,7 +150,6 @@ public class VehicleGridPanel
             fontStyle = FontStyle.Bold
         };
 
-        // 4 lớp đen lệch nhẹ để tạo viền outline quanh chữ, giúp mũi tên nổi trên mọi nền
         var outlineStyle = new GUIStyle(baseStyle) { normal = { textColor = Color.black } };
         Vector2[] offsets = { new Vector2(-1, -1), new Vector2(1, -1), new Vector2(-1, 1), new Vector2(1, 1) };
         foreach (var off in offsets)
@@ -134,32 +158,9 @@ public class VehicleGridPanel
             GUI.Label(r, symbol, outlineStyle);
         }
 
-        // Lớp màu chính đè lên trên cùng
         var fillStyle = new GUIStyle(baseStyle) { normal = { textColor = textColor } };
         GUI.Label(rect, symbol, fillStyle);
     }
-    //private void DrawOutlinedArrow(Rect rect, string symbol, int fontSize, Color textColor)
-    //{
-    //    var baseStyle = new GUIStyle(EditorStyles.boldLabel)
-    //    {
-    //        alignment = TextAnchor.MiddleCenter,
-    //        fontSize = fontSize,
-    //        fontStyle = FontStyle.Bold
-    //    };
-
-    //    // Vẽ 4 lớp đen lệch nhẹ quanh vị trí gốc để tạo viền (outline) cho chữ
-    //    var outlineStyle = new GUIStyle(baseStyle) { normal = { textColor = Color.black } };
-    //    Vector2[] offsets = { new Vector2(-1, -1), new Vector2(1, -1), new Vector2(-1, 1), new Vector2(1, 1) };
-    //    foreach (var off in offsets)
-    //    {
-    //        Rect r = new Rect(rect.x + off.x, rect.y + off.y, rect.width, rect.height);
-    //        GUI.Label(r, symbol, outlineStyle);
-    //    }
-
-    //    // Vẽ lớp màu chính đè lên trên cùng
-    //    var fillStyle = new GUIStyle(baseStyle) { normal = { textColor = textColor } };
-    //    GUI.Label(rect, symbol, fillStyle);
-    //}
 
     private void DrawVehicleOutline(Rect rect, Color color, float thickness)
     {
@@ -175,7 +176,7 @@ public class VehicleGridPanel
         EditorGUILayout.Space(8);
         EditorGUILayout.LabelField($"Thêm xe tại ô ({cell.x},{cell.y})", EditorStyles.boldLabel);
 
-        newVehicleColor = EditorGUILayout.ColorField("Màu", newVehicleColor);
+        newVehicleColorKey = EditorGUILayout.IntSlider("Màu (colorKey)", newVehicleColorKey, 0, MaxColorKey);
         newVehicleLength = EditorGUILayout.IntSlider("Độ dài xe", newVehicleLength, 1, 3);
 
         if (autoCapacityFromLength != null)
@@ -201,20 +202,18 @@ public class VehicleGridPanel
         {
             int newId = data.vehicles.Count > 0 ? data.vehicles.Max(v => v.vehicleId) + 1 : 0;
 
-            var newVehicle = new VehicleData
+            data.vehicles.Add(new VehicleData
             {
                 vehicleId = newId,
                 capacity = newVehicleCapacity,
                 length = newVehicleLength,
+                colorKey = newVehicleColorKey,
                 gridPostion = cell,
                 direction = newVehicleDir
-            };
-
-            data.vehicles.Add(newVehicle);
-            RegeneratePersonGroupForVehicle(data, newVehicle);
+            });
 
             pendingNewVehicleCell = null;
-            EditorUtility.SetDirty(data);
+            SyncPeople(data);
             OnChanged?.Invoke();
         }
         else if (wantCancel)
@@ -231,6 +230,9 @@ public class VehicleGridPanel
         EditorGUILayout.Space(8);
         EditorGUILayout.LabelField($"Đang sửa xe #{v.vehicleId}", EditorStyles.boldLabel);
 
+        EditorGUI.BeginChangeCheck();
+
+        v.colorKey = EditorGUILayout.IntSlider("Màu (colorKey)", v.colorKey, 0, MaxColorKey);
         v.length = EditorGUILayout.IntSlider("Độ dài xe", v.length, 1, 3);
         v.direction = (MoveDirection)EditorGUILayout.EnumPopup("Hướng", v.direction);
 
@@ -248,38 +250,40 @@ public class VehicleGridPanel
         pos2D = EditorGUILayout.Vector2IntField("Vị trí đầu xe", pos2D);
         v.gridPostion = new Vector3Int(pos2D.x, pos2D.y, 0);
 
+        // Có thay đổi thì tự gom lại người cho khớp chỗ ngồi
+        if (EditorGUI.EndChangeCheck())
+        {
+            SyncPeople(data);
+            OnChanged?.Invoke();
+        }
+
         EditorGUILayout.Space(6);
 
-        bool wantDelete = false, wantRecheck = false, wantSyncPeople = false;
-
+        bool wantDelete = false, wantRecheck = false;
         using (new EditorGUILayout.HorizontalScope())
         {
             if (GUILayout.Button("🗑 Xóa xe này")) wantDelete = true;
             if (GUILayout.Button("✅ Re-check Solvable")) wantRecheck = true;
         }
 
-        if (GUILayout.Button("🔄 Đồng bộ lại số người theo Capacity"))
-            wantSyncPeople = true;
+        if (GUILayout.Button("🔄 Đồng bộ lại người theo màu"))
+        {
+            SyncPeople(data);
+            OnChanged?.Invoke();
+        }
 
         if (GUILayout.Button("Đóng panel"))
             selectedVehicleId = -1;
 
         if (wantDelete)
         {
-            RemovePersonGroupsAtSlot(data, v.vehicleId);
             data.vehicles.Remove(v);
             selectedVehicleId = -1;
-            EditorUtility.SetDirty(data);
+            SyncPeople(data);
             OnChanged?.Invoke();
         }
         else if (wantRecheck)
         {
-            OnChanged?.Invoke();
-        }
-        else if (wantSyncPeople)
-        {
-            RegeneratePersonGroupForVehicle(data, v);
-            EditorUtility.SetDirty(data);
             OnChanged?.Invoke();
         }
     }
@@ -292,47 +296,17 @@ public class VehicleGridPanel
         return false;
     }
 
-    private void RemovePersonGroupsAtSlot(LevelData data, int vehicleId)
+    // ===== Sinh người theo màu: tổng người mỗi màu = tổng chỗ ngồi của xe màu đó =====
+    private void SyncPeople(LevelData data)
     {
-        data.personGroups.RemoveAll(p => p.ownerVehicleId == vehicleId);
+        LevelGenerator.RebuildColorsAndPeople(data.vehicles, data.personGroups);
+        EditorUtility.SetDirty(data);
     }
 
-    // Xóa hết person group cũ của xe và sinh lại theo capacity hiện tại,
-    // chia thành nhiều group nhỏ (4-6 người/group) cho tự nhiên.
-    private void RegeneratePersonGroupForVehicle(LevelData data, VehicleData v)
-    {
-        Vector3Int slot = GameMechanics.GetWaitSlot(v.gridPostion, v.direction, data.width, data.height);
-        RemovePersonGroupsAtSlot(data, v.vehicleId);
-
-        if (autoCapacityFromLength != null)
-            v.capacity = autoCapacityFromLength(v.length);
-
-        int nextPersonId = data.personGroups.Count > 0 ? data.personGroups.Max(p => p.groupPersonId) + 1 : 0;
-        int remaining = v.capacity;
-
-        while (remaining > 0)
-        {
-            int groupSize = Mathf.Min(Random.Range(4, 7), remaining);
-            data.personGroups.Add(new PersonGroupData
-            {
-                groupPersonId = nextPersonId++,
-                Count = groupSize,
-                slotPosition = slot,
-                ownerVehicleId = v.vehicleId
-            });
-            remaining -= groupSize;
-        }
-    }
-
-    // Dùng cho nút "Rebuild toàn bộ" — xóa sạch person group và sinh lại cho mọi xe.
+    // Dùng cho nút "Rebuild toàn bộ"
     public void RebuildAllPersonGroups(LevelData data)
     {
-        data.personGroups.Clear();
-
-        foreach (var v in data.vehicles)
-            RegeneratePersonGroupForVehicle(data, v);
-
-        EditorUtility.SetDirty(data);
+        SyncPeople(data);
 
         int totalSeats = data.vehicles.Sum(v => v.capacity);
         int totalPeople = data.personGroups.Sum(p => p.Count);

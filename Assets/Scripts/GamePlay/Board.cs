@@ -10,19 +10,24 @@ public class Board
     public CellState[,] cells;
     public List<VehicleState> vehicles;
 
-    private Dictionary<Vector3Int, List<PersonGroupData>> personMap;
+    // Hàng chờ người theo màu: colorKey -> danh sách nhóm còn lại
+    private Dictionary<int, List<PersonGroupData>> queueByColor;
+
+    // colorKey -> màu thật (random mỗi lần vào game)
+    public Color[] colorMap;
+    public Color GetColor(int colorKey) => colorMap[colorKey];
 
     public enum CellState { Empty, Vehicle }
 
     private static readonly Color[] AvailableColors =
     {
-            new Color(1f, 0.2f, 0.2f),     // Red
-            new Color(0.2f, 0.5f, 1f),     // Blue
-            new Color(0.2f, 0.8f, 0.3f),   // Green
-            new Color(1f, 0.8f, 0.1f),     // Yellow
-            new Color(0.7f, 0.3f, 1f),     // Purple
-            new Color(1f, 0.5f, 0.1f)      // Orange
-        };
+        new Color(1f, 0.2f, 0.2f),     // Red
+        new Color(0.2f, 0.5f, 1f),     // Blue
+        new Color(0.2f, 0.8f, 0.3f),   // Green
+        new Color(1f, 0.8f, 0.1f),     // Yellow
+        new Color(0.7f, 0.3f, 1f),     // Purple
+        new Color(1f, 0.5f, 0.1f)      // Orange
+    };
 
     public Color GetRandomColor() => AvailableColors[Random.Range(0, AvailableColors.Length)];
 
@@ -38,19 +43,18 @@ public class Board
             vehicles = new List<VehicleState>()
         };
 
-        List<Color> randomColors = GetRandomColors(data.vehicles.Count);
+        // Số màu = colorKey lớn nhất + 1. Mỗi colorKey được 1 màu thật khác nhau.
+        int colorCount = data.vehicles.Count > 0 ? data.vehicles.Max(v => v.colorKey) + 1 : 1;
+        b.colorMap = GetRandomColors(colorCount).ToArray();
 
-        // Đánh màu theo THỨ TỰ DUYỆT, không theo vehicleId
-        // (vehicleId có thể không liên tục nếu xe bị xóa/thêm trong Editor)
         for (int i = 0; i < data.vehicles.Count; i++)
         {
             var v = data.vehicles[i];
-           // Color assignedColor = randomColors[v.vehicleId % randomColors.Count];
-            Color assignedColor = randomColors[i];
             var state = new VehicleState
             {
                 id = v.vehicleId,
-                color = assignedColor,
+                colorKey = v.colorKey,
+                color = b.colorMap[v.colorKey],
                 capacity = v.capacity,
                 currentOccupied = 0,
                 length = v.length,
@@ -62,33 +66,27 @@ public class Board
 
             foreach (var c in b.GetOccupiedCells(state))
             {
-                if (b.InBounds(c))
-                {
-                    if (b.cells[c.x, c.y] == CellState.Vehicle)
-                    {
-                        Debug.LogError($"[CẢNH BÁO OVERLAP] Xe ID: {state.id} bị ghi đè lên ô ({c.x}, {c.y}) đã có xe khác đứng!");
-                    }
-                    b.cells[c.x, c.y] = CellState.Vehicle;
-                }
+                if (!b.InBounds(c)) continue;
+
+                if (b.cells[c.x, c.y] == CellState.Vehicle)
+                    Debug.LogError($"[CẢNH BÁO OVERLAP] Xe ID: {state.id} bị ghi đè lên ô ({c.x}, {c.y}) đã có xe khác đứng!");
+
+                b.cells[c.x, c.y] = CellState.Vehicle;
             }
         }
 
-        // personMap KHÔNG check InBounds vì waitSlot cố ý nằm NGOÀI lưới (x=-1 hoặc x=width)
-        b.personMap = new Dictionary<Vector3Int, List<PersonGroupData>>();
+        // Hàng chờ người theo màu (copy ra để không làm hỏng LevelData)
+        b.queueByColor = new Dictionary<int, List<PersonGroupData>>();
         foreach (var p in data.personGroups)
         {
-            if (!b.personMap.TryGetValue(p.slotPosition, out var list))
-            {
-                list = new List<PersonGroupData>();
-                b.personMap[p.slotPosition] = list;
-            }
+            if (!b.queueByColor.TryGetValue(p.colorKey, out var list))
+                b.queueByColor[p.colorKey] = list = new List<PersonGroupData>();
 
             list.Add(new PersonGroupData
             {
                 groupPersonId = p.groupPersonId,
                 Count = p.Count,
-                slotPosition = p.slotPosition,
-                ownerVehicleId = p.ownerVehicleId,
+                colorKey = p.colorKey
             });
         }
 
@@ -115,6 +113,10 @@ public class Board
             (list[i], list[j]) = (list[j], list[i]);
         }
     }
+
+    // Dùng cho UI/debug: các nhóm người còn chờ của một màu
+    public IReadOnlyList<PersonGroupData> GetQueue(int colorKey)
+        => queueByColor.TryGetValue(colorKey, out var q) ? q : new List<PersonGroupData>();
 
     public Vector3 GetPositionWorld(float x, float y)
     {
@@ -173,107 +175,62 @@ public class Board
     {
         progress = 0;
 
-        VehicleState v = vehicles.FirstOrDefault(
-            x => x.id == vehicleId && x.isActive
-        );
+        VehicleState v = vehicles.FirstOrDefault(x => x.id == vehicleId && x.isActive);
+        if (v == null) return false;
 
-        if (v == null)
-            return false;
+        // Xe chỉ đi được khi đường phía trước thông thoáng
+        if (!CheckIfPathIsClear(v)) return false;
 
-        // Quan trọng: xe chỉ được đi khi toàn bộ đường phía trước thông thoáng.
-        if (!CheckIfPathIsClear(v))
-            return false;
-
-        Vector3Int delta = GameMechanics.ToDelta(v.direction);
-
-        // Xóa vị trí cũ của xe khỏi grid trước khi mô phỏng di chuyển.
+        // Xóa vị trí cũ khỏi grid
         foreach (var c in GetOccupiedCells(v))
-        {
-            if (InBounds(c))
-                cells[c.x, c.y] = CellState.Empty;
-        }
+            if (InBounds(c)) cells[c.x, c.y] = CellState.Empty;
 
+        // Chạy tới ô cuối cùng trong grid (sát cửa thoát)
+        Vector3Int delta = GameMechanics.ToDelta(v.direction);
         Vector3Int cur = v.position;
-
-        while (true)
+        while (InBounds(cur + delta))
         {
-            Vector3Int next = cur + delta;
-
-            // Xe đã đến cửa thoát.
-            if (!InBounds(next))
-            {
-                int previousOccupied = v.currentOccupied;
-
-                // Chỉ nhận người thuộc về xe này.
-                TryBoardPassengers(v, next);
-
-                // Ghi nhận cả số người vừa lên xe là một tiến triển.
-                progress += v.currentOccupied - previousOccupied;
-
-                if (v.currentOccupied >= v.capacity)
-                {
-                    v.isActive = false;
-
-                    // Đảm bảo solver nhận biết xe đã rời màn hình.
-                    progress++;
-                }
-
-                break;
-            }
-
-            // Đường đã được kiểm tra thông thoáng nên tiếp tục tiến.
-            cur = next;
+            cur += delta;
             progress++;
         }
-
         v.position = cur;
 
-        // Nếu chưa đủ người, xe vẫn ở vị trí cuối cùng trong grid.
-        if (v.isActive)
+        // Đón người CÙNG MÀU
+        progress += BoardFromQueue(v);
+
+        if (v.currentOccupied >= v.capacity)
         {
+            v.isActive = false;     // đủ người, xe rời đi
+            progress++;
+        }
+        else
+        {
+            // Chưa đủ người: xe đứng lại ở cuối đường
             foreach (var c in GetOccupiedCells(v))
-            {
-                if (InBounds(c))
-                    cells[c.x, c.y] = CellState.Vehicle;
-            }
+                if (InBounds(c)) cells[c.x, c.y] = CellState.Vehicle;
         }
 
         return progress > 0;
     }
 
-    private int TryBoardPassengers(VehicleState v, Vector3Int cell)
+    // Lấy người từ hàng chờ cùng màu. Có thể lấy từ nhiều nhóm, hoặc một phần của nhóm.
+    private int BoardFromQueue(VehicleState v)
     {
-        if (!personMap.TryGetValue(cell, out var groups))
-            return 0;
+        if (!queueByColor.TryGetValue(v.colorKey, out var queue)) return 0;
 
-        int totalBoarded = 0;
-
-        for (int i = groups.Count - 1; i >= 0; i--)
+        int boarded = 0;
+        while (v.currentOccupied < v.capacity && queue.Count > 0)
         {
-            if (v.currentOccupied >= v.capacity)
-                break;
+            var g = queue[0];
+            int take = Mathf.Min(g.Count, v.capacity - v.currentOccupied);
 
-            // Không nhận người thuộc xe khác.
-            if (groups[i].ownerVehicleId != v.id)
-                continue;
+            v.currentOccupied += take;
+            g.Count -= take;
+            boarded += take;
 
-            int canTake = Mathf.Min(
-                groups[i].Count,
-                v.capacity - v.currentOccupied
-            );
-
-            v.currentOccupied += canTake;
-            groups[i].Count -= canTake;
-            totalBoarded += canTake;
-
-            if (groups[i].Count <= 0)
-                groups.RemoveAt(i);
+            if (g.Count <= 0) queue.RemoveAt(0);
         }
-
-        if (groups.Count == 0)
-            personMap.Remove(cell);
-
-        return totalBoarded;
+        return boarded;
     }
 
     public bool IsCleared() => vehicles.All(v => !v.isActive);

@@ -18,51 +18,52 @@ MonoBehaviour:
   spacing: 1
   levelIndex: 1
   time: 60
+  vehicleScale: 1
   difficulty: 0
   vehicles:
   - vehicleId: 0
     capacity: 8
     length: 3
+    colorKey: 0
     gridPostion: {x: 0, y: 2, z: 0}
     direction: 2
   - vehicleId: 1
     capacity: 4
     length: 1
+    colorKey: 1
     gridPostion: {x: 1, y: 0, z: 0}
     direction: 0
   - vehicleId: 2
     capacity: 6
     length: 2
+    colorKey: 2
     gridPostion: {x: 2, y: 0, z: 0}
     direction: 0
   - vehicleId: 3
     capacity: 4
     length: 1
+    colorKey: 3
     gridPostion: {x: 0, y: 0, z: 0}
     direction: 3
   - vehicleId: 4
     capacity: 6
     length: 2
+    colorKey: 4
     gridPostion: {x: 0, y: 1, z: 0}
     direction: 2
   personGroups:
   - groupPersonId: 0
-    Count: 8
-    slotPosition: {x: -1, y: 2, z: 0}
-    ownerVehicleId: 0
+    Count: 6
+    colorKey: 4
   - groupPersonId: 1
     Count: 4
-    slotPosition: {x: 1, y: -1, z: 0}
-    ownerVehicleId: 1
+    colorKey: 3
   - groupPersonId: 2
     Count: 6
-    slotPosition: {x: 2, y: -1, z: 0}
-    ownerVehicleId: 2
+    colorKey: 2
   - groupPersonId: 3
     Count: 4
-    slotPosition: {x: 3, y: 0, z: 0}
-    ownerVehicleId: 3
+    colorKey: 1
   - groupPersonId: 4
-    Count: 6
-    slotPosition: {x: -1, y: 1, z: 0}
-    ownerVehicleId: 4
+    Count: 8
+    colorKey: 0

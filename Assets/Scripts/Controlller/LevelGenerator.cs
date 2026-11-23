@@ -4,13 +4,13 @@ using System.Linq;
 
 public class LevelGenerator
 {
-    private int width, height, minCapacity, maxCapacity;
-    private List<VehicleData> vehicles;
-    private List<PersonGroupData> personGroups;
+    private const int MaxColors = 6;         // = số màu trong AvailableColors của Board
+    private const int MaxGroupSize = 20;
 
-    private int minVehicleLength = 1;
-    private int maxVehicleLength = 3;
+    private int width, height;
+    private int minVehicleLength = 1, maxVehicleLength = 3;
     private float targetScale = 1.0f;
+    public const int PaletteSize = 6;
 
     private class Seg
     {
@@ -20,7 +20,9 @@ public class LevelGenerator
     }
 
     private List<Seg> segs;
-    private int[,] owner; // Trạng thái chiếm ô trên lưới (-1 là trống)
+    private int[,] owner;                    // -1 = ô trống
+    private List<VehicleData> vehicles;
+    private List<PersonGroupData> personGroups;
 
     public void Setup(int gridWidth, int gridHeight, int vCount, int minLen, int maxLen, float globalScale)
     {
@@ -29,6 +31,44 @@ public class LevelGenerator
         minVehicleLength = Mathf.Clamp(minLen, 1, 3);
         maxVehicleLength = Mathf.Clamp(maxLen, minVehicleLength, 3);
         targetScale = globalScale;
+    }
+    private void GenerateBalancedPeople()
+    {
+        personGroups = new List<PersonGroupData>();
+        RebuildColorsAndPeople(vehicles, personGroups);
+    }
+
+    // Hàm static: LevelGenerator, GridManager và Editor đều gọi được
+    // 1. Gán colorKey theo thứ tự xe (i % 6), giống cách cũ của bạn
+    // 2. Gộp người cùng màu thành nhóm lớn 4..20, tổng người = tổng chỗ ngồi
+    public static void RebuildColorsAndPeople(List<VehicleData> vehicles, List<PersonGroupData> personGroups)
+    {
+        for (int i = 0; i < vehicles.Count; i++)
+            vehicles[i].colorKey = i % PaletteSize;
+
+        personGroups.Clear();
+
+        foreach (var g in vehicles.GroupBy(v => v.colorKey))
+        {
+            int seats = g.Sum(v => v.capacity);               // chẵn, >= 4
+            int n = Mathf.CeilToInt(seats / (float)MaxGroupSize);
+            int baseSize = (seats / n) / 2 * 2;               // chẵn
+            int extra = seats - baseSize * n;                 // chẵn
+
+            for (int i = 0; i < n; i++)
+            {
+                int count = baseSize + (extra > 0 ? 2 : 0);
+                if (extra > 0) extra -= 2;
+                personGroups.Add(new PersonGroupData { colorKey = g.Key, Count = count });
+            }
+        }
+
+        // Xáo trộn để các màu đan xen, rồi đánh lại id
+        var shuffled = personGroups.OrderBy(_ => Random.value).ToList();
+        personGroups.Clear();
+        personGroups.AddRange(shuffled);
+        for (int i = 0; i < personGroups.Count; i++)
+            personGroups[i].groupPersonId = i;
     }
 
     public LevelData GenerateLevelData(int levelIndex)
@@ -52,7 +92,7 @@ public class LevelGenerator
         return data;
     }
 
-    // ============ BƯỚC 1: LÁT KÍN LƯỚI ============
+    // ===== BƯỚC 1: lát kín lưới bằng các đoạn xe =====
     private void TileGrid()
     {
         segs = new List<Seg>();
@@ -85,13 +125,11 @@ public class LevelGenerator
                 owner[c.x, c.y] = idx;
             }
 
-            if (s.cells.Count > 0)
-            {
-                segs.Add(s);
-            }
+            if (s.cells.Count > 0) segs.Add(s);
         }
     }
 
+    // ===== BƯỚC 2: gỡ từng xe ra, gán hướng (đảm bảo lưới giải được) =====
     private void PeelAndAssignDirections()
     {
         int idCounter = 0;
@@ -113,21 +151,14 @@ public class LevelGenerator
 
             var pick = validOptions[Random.Range(0, validOptions.Count)];
             Seg s = segs[pick.segIndex];
-            Vector3Int head = GetHead(s, pick.dir);
-
             int len = s.cells.Count;
-
-            int capacity = VehicleCapacityRules.GetCapacity(len);
-
-            if (capacity <= 0)
-                continue;
 
             vehicles.Add(new VehicleData
             {
                 vehicleId = idCounter,
-                capacity = capacity,
+                capacity = VehicleCapacityRules.GetCapacity(len),
                 length = len,
-                gridPostion = head,
+                gridPostion = GetHead(s, pick.dir),
                 direction = pick.dir
             });
 
@@ -155,9 +186,8 @@ public class LevelGenerator
 
     private bool CanExit(int segIndex, MoveDirection dir)
     {
-        Seg s = segs[segIndex];
         Vector3Int d = GameMechanics.ToDelta(dir);
-        Vector3Int c = GetHead(s, dir) + d;
+        Vector3Int c = GetHead(segs[segIndex], dir) + d;
 
         while (InBounds(c))
         {
@@ -170,15 +200,10 @@ public class LevelGenerator
 
     private bool SplitRandomLongSegment()
     {
-        var longOnes = segs.Select((s, i) => new { s, i })
-                           .Where(x => !x.s.removed && x.s.cells.Count > 1)
-                           .ToList();
-
+        var longOnes = segs.Where(s => !s.removed && s.cells.Count > 1).ToList();
         if (longOnes.Count == 0) return false;
 
-        var pick = longOnes[Random.Range(0, longOnes.Count)];
-        Seg old = pick.s;
-
+        Seg old = longOnes[Random.Range(0, longOnes.Count)];
         old.removed = true;
         foreach (var c in old.cells) owner[c.x, c.y] = -1;
 
@@ -192,49 +217,8 @@ public class LevelGenerator
         return true;
     }
 
-    private void GenerateBalancedPeople()
-    {
-        personGroups = new List<PersonGroupData>();
-        int groupPersonIdCounter = 0;
-
-        foreach (var v in vehicles)
-        {
-            int remainingCapacity = v.capacity;
-            Vector3Int waitSlot = GameMechanics.GetWaitSlot(v.gridPostion, v.direction, width, height);
-
-            while (remainingCapacity > 0)
-            {
-                int groupCount;
-
-                if (remainingCapacity >= 8)
-                    groupCount = 8;
-                else if (remainingCapacity >= 6)
-                    groupCount = 6;
-                else if (remainingCapacity >= 4)
-                    groupCount = 4;
-                else
-                    groupCount = remainingCapacity;
-
-                if (groupCount % 2 != 0)
-                    groupCount = Mathf.Max(2, groupCount - 1);
-
-                if (remainingCapacity - groupCount < 4 && remainingCapacity - groupCount > 0)
-                {
-                    groupCount = remainingCapacity;
-                }
-
-                personGroups.Add(new PersonGroupData
-                {
-                    groupPersonId = groupPersonIdCounter++,
-                    Count = groupCount,
-                    slotPosition = waitSlot,
-                    ownerVehicleId = v.vehicleId
-                });
-
-                remainingCapacity -= groupCount;
-            }
-        }
-    }
+    // ===== BƯỚC 3: gán colorKey cho xe, rồi gộp người cùng màu thành nhóm lớn 4..20 =====
+  
 
     private bool InBounds(Vector3Int c) => c.x >= 0 && c.x < width && c.y >= 0 && c.y < height;
 }

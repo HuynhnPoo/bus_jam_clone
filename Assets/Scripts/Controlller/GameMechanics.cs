@@ -19,7 +19,7 @@ public static class GameMechanics
 
             
              Debug.LogWarning("xe bị cản không thể di chuyển được " + vehicalController.vehicleData.id);
-            GameManager.Instance.CameraShaking(1,1);
+            GameManager.Instance.CameraShaking(0.4f,0.2f);
             return;
 
         }
@@ -245,5 +245,14 @@ public static class GameMechanics
     public static void Add(int value)
     {
         GameManager.Instance.curentCoin += value;
+    }
+
+    public static bool CanClaimToday()
+    {
+        string lastDateStr = PlayerPrefs.GetString(Constans.PREF_LAST_DATE, "");
+        if (string.IsNullOrEmpty(lastDateStr)) return true; // Chưa từng điểm danh bao giờ
+
+        string todayStr = DateTime.Now.ToString("yyyy-MM-dd");
+        return lastDateStr != todayStr; // Khác ngày hôm nay thì cho phép nhận
     }
 }

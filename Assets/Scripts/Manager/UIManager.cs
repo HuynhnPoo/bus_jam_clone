@@ -11,18 +11,20 @@ public class UIManager : SingletonBase<UIManager>
 {
     [SerializeField] private GameObject firstUIGO;
     [SerializeField] private GameObject second_UIGO;
-
     [SerializeField] private GameObject thirdUI_GO;
+    [SerializeField] private GameObject fourUI_GO;
     public GameObject FirstUIGO => firstUIGO;
     public GameObject Second_UIGO => second_UIGO;
     public GameObject ThirdUI_GO => thirdUI_GO;
+    public GameObject FourUI_GO => fourUI_GO;
 
     [SerializeField] private GameObject playGame;
 
-
+    [Header("tranform ui tween")]
     private RectTransform firstRectTrans;
     private RectTransform secondRectTrans;
     private RectTransform thirdRectTrans;
+    private RectTransform fourRectTrans;
 
     public enum SceneType
     {
@@ -69,12 +71,15 @@ public class UIManager : SingletonBase<UIManager>
     private void Update()
     {
     }
-    public void Setup(GameObject pausePanelGO = null, GameObject statusPanelGO = null, GameObject thirdUI_GO = null)
+    public void Setup(GameObject pausePanelGO = null, 
+        GameObject statusPanelGO = null,
+        GameObject thirdUI_GO = null,
+        GameObject fourUI_GO = null)
     {
         this.firstUIGO = pausePanelGO;
         this.second_UIGO = statusPanelGO;
         this.thirdUI_GO = thirdUI_GO;
-
+        this.fourUI_GO = fourUI_GO;
     }
 
     public void ChangeScene(SceneType sceneType)

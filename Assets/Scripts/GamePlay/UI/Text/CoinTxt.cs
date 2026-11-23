@@ -8,9 +8,14 @@ public class CoinTxt : TextBase
     public bool isTotalCoin;
     protected override void PrintText(StringBuilder sbText)
     {
-        if (!isTotalCoin) 
+        if (isTotalCoin)
+        {
+            sbText.Clear().Append(GameManager.Instance.totalCoin);
+        }
+        else
         {
             sbText.Clear().Append(GameManager.Instance.curentCoin.ToString("D2"));
+
         }
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class HanderUIPanelBtn : ButtonBase
 {
-    public enum PanelType { Setting, Shop }
+    public enum PanelType { Setting, Shop,Daily_Login }
     public PanelType panel;
     private GameObject panelGO;
     private RectTransform panelRectTrans;
@@ -19,6 +19,9 @@ public class HanderUIPanelBtn : ButtonBase
                 break;
             case PanelType.Setting:
                 StatusButton(UIManager.Instance.ThirdUI_GO);
+                break; 
+            case PanelType.Daily_Login:
+                StatusButton(UIManager.Instance.FourUI_GO);
                 break;
         }
     }

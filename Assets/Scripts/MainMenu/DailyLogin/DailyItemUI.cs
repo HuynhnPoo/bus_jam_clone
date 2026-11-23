@@ -1,36 +1,41 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using TMPro;
 
 public class DailyItemUI : MonoBehaviour
 {
     [Header("UI References")]
-    [SerializeField] private Text dayText;
-    [SerializeField] private Text amountText;
-    [SerializeField] private Image iconImage;
+    [SerializeField] private TextMeshProUGUI textDay;
+    [SerializeField] private TextMeshProUGUI textAmount;
+    [SerializeField] private Image spriteIcon;
+
     [SerializeField] private GameObject claimedOverlay; // Tấm màn đen mờ + dấu tích (✓)
     [SerializeField] private Outline highlightOutline;  // Viền sáng cho ngày hôm nay
 
-    private RewardItem itemData;
     private Sequence idleSequence;
-
+  
     public void Setup(RewardItem data, bool isClaimed, bool isToday)
     {
-        itemData = data;
+       
+        // 1. Gán dữ liệu từ Data lên UI
+        if (textDay != null) textDay.SetText("Day " + data.dayIndex.ToString());
+        if (textAmount != null) textAmount.SetText("x" + data.amount.ToString());
+        if (spriteIcon != null) spriteIcon.sprite = data.rewardIcon;
 
-        if (dayText != null) dayText.text = $"DAY {data.dayIndex}";
-        if (amountText != null) amountText.text = $"x{data.amount}";
-        if (iconImage != null && data.rewardIcon != null) iconImage.sprite = data.rewardIcon;
-
-        // 1. Trạng thái đã nhận: Bật lớp phủ tối
+        // 2. Trạng thái đã nhận (Claimed): Bật lớp phủ tối, tắt hiệu ứng
         if (claimedOverlay != null)
             claimedOverlay.SetActive(isClaimed);
 
-        // 2. Trạng thái hôm nay: Bật viền Outline + phóng to nhẹ + hiệu ứng lắc định kỳ
+        // 3. Trạng thái viền sáng (Outline) chỉ bật khi đúng ngày và CHƯA nhận
+        bool showHighlight = isToday && !isClaimed;
         if (highlightOutline != null)
-            highlightOutline.enabled = isToday;
+            highlightOutline.enabled = showHighlight;
 
-        if (isToday)
+        // 4. Xử lý hiệu ứng Juice (phóng to & lắc lư)
+        // Điều kiện: Phải là ngày hôm nay VÀ chưa nhận quà thì mới chạy animation.
+        // Khi đã bấm nhận rồi (isClaimed = true), hiệu ứng sẽ lập tức dừng lại và reset về mặc định!
+        if (showHighlight)
         {
             transform.localScale = Vector3.one * 1.06f;
             StartJuiceAnimation();
@@ -41,15 +46,14 @@ public class DailyItemUI : MonoBehaviour
             transform.localScale = Vector3.one;
         }
     }
-
     private void StartJuiceAnimation()
     {
         StopJuiceAnimation();
-        if (iconImage == null) return;
+        if (spriteIcon == null) return;
 
-        Transform iconTrans = iconImage.transform;
+        Transform iconTrans = spriteIcon.transform;
         idleSequence = DOTween.Sequence()
-            .AppendInterval(2.5f)
+            .AppendInterval(2.5f) // Đứng yên 2.5 giây rồi mới lắc
             .Append(iconTrans.DOScale(1.18f, 0.15f).SetEase(Ease.OutQuad))
             .Append(iconTrans.DOScale(1f, 0.15f).SetEase(Ease.InQuad))
             .Append(iconTrans.DORotate(new Vector3(0, 0, 10f), 0.1f))
@@ -62,12 +66,13 @@ public class DailyItemUI : MonoBehaviour
     private void StopJuiceAnimation()
     {
         idleSequence?.Kill();
-        if (iconImage != null)
+        if (spriteIcon != null)
         {
-            iconImage.transform.localScale = Vector3.one;
-            iconImage.transform.localRotation = Quaternion.identity;
+            spriteIcon.transform.localScale = Vector3.one;
+            spriteIcon.transform.localRotation = Quaternion.identity;
         }
     }
 
     private void OnDisable() => StopJuiceAnimation();
+
 }

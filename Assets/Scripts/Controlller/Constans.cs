@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,6 +13,9 @@ public static class Constans
     public const string undoKey = "Undo_key";
     public static string coinSaveKey = "CoinSave";
 
+    public const string PREF_CLAIMED_COUNT = "CheckIn_ClaimedCount"; // Số ngày đã nhận (0 -> 7)
+    public const string PREF_LAST_DATE = "CheckIn_LastDate";         // Ngày cuối cùng bấm nhận (yyyy-MM-dd)
+    public const string PREF_NO_ADS = "No_Ads";
 
     //==============Key==============
     public static string coinKeyPool = "CoinPool";
@@ -25,5 +28,5 @@ public static class Constans
     public static string lose_SFX = "Lose_SFX";
     public static string click_SFX = "Click_SFX";
 
-  
+
 }

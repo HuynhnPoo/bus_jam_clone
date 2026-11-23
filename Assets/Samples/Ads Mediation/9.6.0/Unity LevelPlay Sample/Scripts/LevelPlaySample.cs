@@ -2,15 +2,16 @@ using Unity.Services.LevelPlay;
 using UnityEngine;
 
 // This sample demonstrates how to use the LevelPlay SDK to load and show ads in a Unity game.
-public class LevelPlaySample : MonoBehaviour
+public class LevelPlaySample : SingletonBase<LevelPlaySample>
 {
     [SerializeField]
     private Texture2D lpLogo;
-    private LevelPlayBannerAd bannerAd;
-    private LevelPlayInterstitialAd interstitialAd;
-    private LevelPlayRewardedAd rewardedVideoAd;
+    [SerializeField] private LevelPlayBannerAd bannerAd;
+    [SerializeField] private LevelPlayInterstitialAd interstitialAd;
+    [SerializeField] private LevelPlayRewardedAd rewardedVideoAd;
 
     bool isAdsEnabled = false;
+    bool canLoadBanner = true;
 
     public void Start()
     {
@@ -26,6 +27,8 @@ public class LevelPlaySample : MonoBehaviour
         // SDK init
         Debug.Log("[LevelPlaySample] LevelPlay SDK initialization");
         LevelPlay.Init(AdConfig.AppKey);
+
+        canLoadBanner = PlayerPrefs.GetInt(Constans.PREF_NO_ADS,0)<=0;
     }
 
     void EnableAds()
@@ -72,102 +75,129 @@ public class LevelPlaySample : MonoBehaviour
         interstitialAd.OnAdImpressionDataReady += InterstitialOnAdImpressionDataReadyEvent;
     }
 
-    public void OnGUI()
-    {
-        GUI.enabled = isAdsEnabled;
+    //public void OnGUI()
+    //{
+    //    Debug.Log(isAdsEnabled);
+    //    GUI.enabled = true;
 
-        var safeArea = new Rect(
-            Screen.safeArea.x,
-            Screen.height - Screen.safeArea.yMax,
-            Screen.safeArea.width,
-            Screen.safeArea.height
-        );
+    //    var safeArea = new Rect(
+    //        Screen.safeArea.x,
+    //        Screen.height - Screen.safeArea.yMax,
+    //        Screen.safeArea.width,
+    //        Screen.safeArea.height
+    //    );
 
-        var buttonXLeft = 0.05f * safeArea.width;
-        var buttonXRight = 0.55f * safeArea.width;
-        var buttonWidth = 0.4f * safeArea.width;
-        var buttonHeight = 0.08f * safeArea.height;
+    //    var buttonXLeft = 0.05f * safeArea.width;
+    //    var buttonXRight = 0.55f * safeArea.width;
+    //    var buttonWidth = 0.4f * safeArea.width;
+    //    var buttonHeight = 0.08f * safeArea.height;
 
-        GUI.backgroundColor = Color.black;
-        GUI.skin.button.fontSize = 45;
+    //    GUI.backgroundColor = Color.black;
+    //    GUI.skin.button.fontSize = 45;
 
-        GUI.BeginGroup(safeArea);
+    //    GUI.BeginGroup(safeArea);
 
-        if (lpLogo != null)
-        {
-            const float lpLogoWidth = 500;
-            const float lpLogoHeight = 100;
-            var displayRect = new Rect((safeArea.width - lpLogoWidth) / 2.0f, 20, lpLogoWidth, lpLogoHeight);
-            GUI.DrawTexture(displayRect, lpLogo, ScaleMode.ScaleToFit);
-        }
+    //    if (lpLogo != null)
+    //    {
+    //        const float lpLogoWidth = 500;
+    //        const float lpLogoHeight = 100;
+    //        var displayRect = new Rect((safeArea.width - lpLogoWidth) / 2.0f, 20, lpLogoWidth, lpLogoHeight);
+    //        GUI.DrawTexture(displayRect, lpLogo, ScaleMode.ScaleToFit);
+    //    }
 
-        var loadRewardedVideoButton = new Rect(buttonXLeft, 0.15f * safeArea.height, buttonWidth, buttonHeight);
-        if (GUI.Button(loadRewardedVideoButton, "Load Rewarded Video"))
-        {
-            Debug.Log("[LevelPlaySample] LoadRewardedVideoButtonClicked");
-            rewardedVideoAd.LoadAd();
-        }
+    //    var loadRewardedVideoButton = new Rect(buttonXLeft, 0.15f * safeArea.height, buttonWidth, buttonHeight);
+    //    if (GUI.Button(loadRewardedVideoButton, "Load Rewarded Video"))
+    //    {
+    //        Debug.Log("[LevelPlaySample] LoadRewardedVideoButtonClicked");
+    //        rewardedVideoAd.LoadAd();
+    //    }
 
-        var showRewardedVideoButton = new Rect(buttonXRight, 0.15f * safeArea.height, buttonWidth, buttonHeight);
-        if (GUI.Button(showRewardedVideoButton, "Show Rewarded Video"))
-        {
-            Debug.Log("[LevelPlaySample] ShowRewardedVideoButtonClicked");
-            if (rewardedVideoAd.IsAdReady())
-            {
-                Debug.Log("[LevelPlaySample] Showing Rewarded Video Ad");
-                rewardedVideoAd.ShowAd();
-            }
-            else
-            {
-                Debug.Log("[LevelPlaySample] LevelPlay Rewarded Video Ad is not ready");
-            }
-        }
+    //    var showRewardedVideoButton = new Rect(buttonXRight, 0.15f * safeArea.height, buttonWidth, buttonHeight);
+    //    if (GUI.Button(showRewardedVideoButton, "Show Rewarded Video"))
+    //    {
+    //        Debug.Log("[LevelPlaySample] ShowRewardedVideoButtonClicked");
+    //        if (rewardedVideoAd.IsAdReady())
+    //        {
+    //            Debug.Log("[LevelPlaySample] Showing Rewarded Video Ad");
+    //            rewardedVideoAd.ShowAd();
+    //        }
+    //        else
+    //        {
+    //            Debug.Log("[LevelPlaySample] LevelPlay Rewarded Video Ad is not ready");
+    //        }
+    //    }
 
-        var loadInterstitialButton = new Rect(buttonXLeft, 0.25f * safeArea.height, buttonWidth, buttonHeight);
-        if (GUI.Button(loadInterstitialButton, "Load Interstitial"))
-        {
-            Debug.Log("[LevelPlaySample] LoadInterstitialButtonClicked");
-            interstitialAd.LoadAd();
-        }
+    //    var loadInterstitialButton = new Rect(buttonXLeft, 0.25f * safeArea.height, buttonWidth, buttonHeight);
+    //    if (GUI.Button(loadInterstitialButton, "Load Interstitial"))
+    //    {
+    //        Debug.Log("[LevelPlaySample] LoadInterstitialButtonClicked");
+    //        interstitialAd.LoadAd();
+    //    }
 
-        var showInterstitialButton = new Rect(buttonXRight, 0.25f * safeArea.height, buttonWidth, buttonHeight);
-        if (GUI.Button(showInterstitialButton, "Show Interstitial"))
-        {
-            Debug.Log("[LevelPlaySample] ShowInterstitialButtonClicked");
-            if (interstitialAd.IsAdReady())
-            {
-                Debug.Log("[LevelPlaySample] Showing Interstitial Ad");
-                interstitialAd.ShowAd();
-            }
-            else
-            {
-                Debug.Log("[LevelPlaySample] LevelPlay Interstital Ad is not ready");
-            }
-        }
+    //    var showInterstitialButton = new Rect(buttonXRight, 0.25f * safeArea.height, buttonWidth, buttonHeight);
+    //    if (GUI.Button(showInterstitialButton, "Show Interstitial"))
+    //    {
+    //        Debug.Log("[LevelPlaySample] ShowInterstitialButtonClicked");
+    //        if (interstitialAd.IsAdReady())
+    //        {
+    //            Debug.Log("[LevelPlaySample] Showing Interstitial Ad");
+    //            interstitialAd.ShowAd();
+    //        }
+    //        else
+    //        {
+    //            Debug.Log("[LevelPlaySample] LevelPlay Interstital Ad is not ready");
+    //        }
+    //    }
 
-        var loadBannerButton = new Rect(buttonXLeft, 0.35f * safeArea.height, buttonWidth, buttonHeight);
-        if (GUI.Button(loadBannerButton, "Load Banner"))
-        {
-            Debug.Log("[LevelPlaySample] LoadBannerButtonClicked");
-            bannerAd.LoadAd();
-        }
+    //    var loadBannerButton = new Rect(buttonXLeft, 0.35f * safeArea.height, buttonWidth, buttonHeight);
+    //    if (GUI.Button(loadBannerButton, "Load Banner"))
+    //    {
+    //        Debug.Log("[LevelPlaySample] LoadBannerButtonClicked");
+    //        bannerAd.LoadAd();
+    //    }
 
-        var hideBannerButton = new Rect(buttonXRight, 0.35f * safeArea.height, buttonWidth, buttonHeight);
-        if (GUI.Button(hideBannerButton, "Hide Banner"))
-        {
-            Debug.Log("[LevelPlaySample] HideBannerButtonClicked");
-            bannerAd.HideAd();
-        }
+    //    var hideBannerButton = new Rect(buttonXRight, 0.35f * safeArea.height, buttonWidth, buttonHeight);
+    //    if (GUI.Button(hideBannerButton, "Hide Banner"))
+    //    {
+    //        Debug.Log("[LevelPlaySample] HideBannerButtonClicked");
+    //        bannerAd.HideAd();
+    //    }
 
-        GUI.EndGroup();
-    }
+    //    GUI.EndGroup();
+    //}
 
     void SdkInitializationCompletedEvent(LevelPlayConfiguration config)
     {
         Debug.Log($"[LevelPlaySample] Received SdkInitializationCompletedEvent with Config: {config}");
         EnableAds();
+
+        // load ads
+        interstitialAd?.LoadAd();
+        rewardedVideoAd?.LoadAd();
+
+        // if(canLoadBanner)
+        // bannerAd?.LoadAd();
+
         isAdsEnabled = true;
     }
+
+    public void ShowRewardVideoAds()
+    {
+        if (rewardedVideoAd.IsAdReady())
+        {
+            Debug.Log("[LevelPlaySample] Showing Rewarded Video Ad");
+            rewardedVideoAd.ShowAd();
+        }
+    }
+
+    public void HideAds()
+    {
+        // bannerAd.HideAd();
+        if(bannerAd !=null)
+        bannerAd.DestroyAd();
+    }
+
+
 
     void SdkInitializationFailedEvent(LevelPlayInitError error)
     {
@@ -303,6 +333,8 @@ public class LevelPlaySample : MonoBehaviour
     {
         Debug.Log($"[LevelPlaySample] Received BannerOnAdImpressionDataReadyEvent With ImpressionData: {impressionData}");
     }
+
+
 
     private void OnDisable()
     {

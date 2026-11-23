@@ -1,14 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
-public enum MoveDirection
-{
-    Up,
-    Down,
-    Left,
-    Right
-}
+public enum MoveDirection { Up, Down, Left, Right }
 
 [System.Serializable]
 public class VehicleData
@@ -16,7 +8,7 @@ public class VehicleData
     public int vehicleId;
     public int capacity;
     public int length;
-
+    public int colorKey;              // số thứ tự màu (0,1,2...), KHÔNG phải màu thật
     public Vector3Int gridPostion;
     public MoveDirection direction;
 }
@@ -25,8 +17,6 @@ public class VehicleData
 public class PersonGroupData
 {
     public int groupPersonId;
-  //  public Color colorPerson;
-    public int Count;
-    public Vector3Int slotPosition;
-    public int ownerVehicleId;
+    public int Count;                 // nhóm lớn 4..20
+    public int colorKey;              // cùng colorKey thì cùng màu với xe
 }

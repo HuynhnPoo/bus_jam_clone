@@ -13,11 +13,12 @@ public class RefManager : MonoBehaviour
                                                     //main menu panel shop
 
     [SerializeField] private GameObject thirdUI_GO;  //main menu panel shop
+    [SerializeField] private GameObject fourUI_GO;  //main menu daily login
 
 
     private void Awake()
     {
-        UIManager.Instance.Setup(first_UIGO, second_UIGO, thirdUI_GO);
+        UIManager.Instance.Setup(first_UIGO, second_UIGO,thirdUI_GO, fourUI_GO);
     }
     // Start is called before the first frame update
     void Start()

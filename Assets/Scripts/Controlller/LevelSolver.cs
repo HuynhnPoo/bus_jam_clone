@@ -1,11 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine;
 
 public static class VehicleCapacityRules
 {
-    // Cố định theo length hoặc random ngẫu nhiên các số chẵn (4, 6, 8, 10)
     public static int GetCapacity(int length)
     {
         switch (length)
@@ -16,197 +14,119 @@ public static class VehicleCapacityRules
             default: return 4;
         }
     }
-
-    // Hoặc hàm random sức chứa chẵn từ 4 đến 10 dựa vào length để level đa dạng hơn
-    public static int GetRandomCapacity(int length)
-    {
-        int[] possibleCaps = length switch
-        {
-            1 => new int[] { 4, 6 },
-            2 => new int[] { 6, 8 },
-            3 => new int[] { 8, 10 },
-            _ => new int[] { 4, 6 }
-        };
-        return possibleCaps[Random.Range(0, possibleCaps.Length)];
-    }
 }
+
 public static class LevelSolver
 {
     public static bool Verify(LevelData data)
     {
-        if (!ValidateCapacity(data))
-            return false;
+        if (!ValidateData(data)) return false;
 
         Board board = Board.FromLevelData(data);
-
         int safety = 0;
 
         while (!board.IsCleared() && safety < 500)
         {
             safety++;
-
             bool progressed = false;
 
-            foreach (var v in board.vehicles
-                         .Where(x => x.isActive)
-                         .ToList())
+            foreach (var v in board.vehicles.Where(x => x.isActive).ToList())
             {
-                if (board.TryMoveVehicle(v.id, out int progress)
-                    && progress > 0)
-                {
+                if (board.TryMoveVehicle(v.id, out int progress) && progress > 0)
                     progressed = true;
-                }
             }
 
-            if (!progressed)
-                return false;
+            if (!progressed) return false;
         }
 
         return board.IsCleared();
     }
-    private static bool ValidateCapacity(LevelData data)
+
+    private static bool ValidateData(LevelData data)
     {
-        if (data == null ||
-            data.vehicles == null ||
-            data.personGroups == null ||
-            data.width <= 0 ||
-            data.height <= 0)
+        if (data == null || data.vehicles == null || data.personGroups == null ||
+            data.vehicles.Count == 0 || data.width <= 0 || data.height <= 0)
             return false;
 
-        HashSet<int> vehicleIds = new HashSet<int>();
+        var ids = new HashSet<int>();
+        var occupied = new bool[data.width, data.height];
+        var seats = new Dictionary<int, int>();    // colorKey -> tổng chỗ ngồi
+        var people = new Dictionary<int, int>();   // colorKey -> tổng người
 
-        Dictionary<int, VehicleData> vehicleMap =
-            new Dictionary<int, VehicleData>();
-
-        Dictionary<int, int> personCounts =
-            new Dictionary<int, int>();
-
-        bool[,] occupied = new bool[data.width, data.height];
-
-        Vector3Int zero = Vector3Int.zero;
-
-        // 1. Kiểm tra xe.
+        // 1. Kiểm tra xe
         foreach (var v in data.vehicles)
         {
-            if (!vehicleIds.Add(v.vehicleId))
+            if (!ids.Add(v.vehicleId))
             {
                 Debug.LogError($"Trùng Vehicle ID: {v.vehicleId}");
                 return false;
             }
-
             if (v.length < 1 || v.length > 3)
             {
-                Debug.LogError($"Xe {v.vehicleId} có length không hợp lệ.");
+                Debug.LogError($"Xe {v.vehicleId}: length không hợp lệ ({v.length}).");
                 return false;
             }
-
-            int expectedCapacity =
-                VehicleCapacityRules.GetCapacity(v.length);
-
-            if (v.capacity != expectedCapacity)
+            if (v.capacity != VehicleCapacityRules.GetCapacity(v.length))
             {
-                Debug.LogError(
-                    $"Xe {v.vehicleId}: Length={v.length}, " +
-                    $"Capacity={v.capacity}, Expected={expectedCapacity}"
-                );
+                Debug.LogError($"Xe {v.vehicleId}: capacity={v.capacity} sai với length={v.length}.");
                 return false;
             }
-
-            Vector3Int delta = GameMechanics.ToDelta(v.direction);
-
-            if (delta == zero)
+            if (v.colorKey < 0 || v.colorKey >= 6)
             {
-                Debug.LogError($"Xe {v.vehicleId} có direction không hợp lệ.");
+                Debug.LogError($"Xe {v.vehicleId}: colorKey={v.colorKey} không hợp lệ (0..5).");
                 return false;
             }
 
-            Vector3Int backDelta = -delta;
-
+            Vector3Int back = -GameMechanics.ToDelta(v.direction);
             for (int i = 0; i < v.length; i++)
             {
-                Vector3Int cell = v.gridPostion + backDelta * i;
-
-                if (cell.x < 0 || cell.x >= data.width ||
-                    cell.y < 0 || cell.y >= data.height)
+                Vector3Int c = v.gridPostion + back * i;
+                if (c.x < 0 || c.x >= data.width || c.y < 0 || c.y >= data.height)
                 {
-                    Debug.LogError(
-                        $"Xe {v.vehicleId} nằm ngoài grid tại {cell}"
-                    );
+                    Debug.LogError($"Xe {v.vehicleId} nằm ngoài grid tại {c}");
                     return false;
                 }
-
-                if (occupied[cell.x, cell.y])
+                if (occupied[c.x, c.y])
                 {
-                    Debug.LogError(
-                        $"Xe {v.vehicleId} bị overlap tại {cell}"
-                    );
+                    Debug.LogError($"Xe {v.vehicleId} overlap tại {c}");
                     return false;
                 }
-
-                occupied[cell.x, cell.y] = true;
+                occupied[c.x, c.y] = true;
             }
 
-            vehicleMap.Add(v.vehicleId, v);
-            personCounts.Add(v.vehicleId, 0);
+            seats[v.colorKey] = (seats.TryGetValue(v.colorKey, out int s) ? s : 0) + v.capacity;
         }
 
-        // 2. Kiểm tra các nhóm người.
+        // 2. Kiểm tra nhóm người
         foreach (var p in data.personGroups)
         {
-            if (p.Count <= 0)
+            if (p.Count < 4 || p.Count > 20)
             {
-                Debug.LogError(
-                    $"PersonGroup {p.groupPersonId} có Count không hợp lệ."
-                );
+                Debug.LogError($"Nhóm {p.groupPersonId}: Count={p.Count}, phải trong 4..20");
                 return false;
             }
-
-            if (!vehicleMap.TryGetValue(
-                    p.ownerVehicleId, out VehicleData owner))
-            {
-                Debug.LogError(
-                    $"PersonGroup {p.groupPersonId} không tìm thấy xe sở hữu."
-                );
-                return false;
-            }
-
-            Vector3Int expectedSlot = GameMechanics.GetWaitSlot(
-                owner.gridPostion,
-                owner.direction,
-                data.width,
-                data.height
-            );
-
-            if (p.slotPosition != expectedSlot)
-            {
-                Debug.LogError(
-                    $"PersonGroup {p.groupPersonId} sai vị trí chờ. " +
-                    $"Expected={expectedSlot}, Actual={p.slotPosition}"
-                );
-                return false;
-            }
-
-            personCounts[p.ownerVehicleId] += p.Count;
+            people[p.colorKey] = (people.TryGetValue(p.colorKey, out int c) ? c : 0) + p.Count;
         }
 
-        // 3. Tổng số người phải bằng chính xác capacity của từng xe.
-        foreach (var v in data.vehicles)
+        // 3. Mỗi màu: người == chỗ ngồi (không thừa không thiếu)
+        foreach (var kv in seats)
         {
-            int totalPeople = personCounts[v.vehicleId];
-
-            if (totalPeople != v.capacity)
+            people.TryGetValue(kv.Key, out int total);
+            if (total != kv.Value)
             {
-                Debug.LogError(
-                    $"Xe {v.vehicleId}: Capacity={v.capacity}, " +
-                    $"TotalPeople={totalPeople}"
-                );
+                Debug.LogError($"Màu {kv.Key}: người={total}, chỗ ngồi={kv.Value}");
+                return false;
+            }
+        }
+        foreach (var key in people.Keys)
+        {
+            if (!seats.ContainsKey(key))
+            {
+                Debug.LogError($"Có người màu {key} nhưng không có xe màu {key}.");
                 return false;
             }
         }
 
         return true;
     }
-
-
-    // Dùng hàm ValidateCapacity ở phần tiếp theo.
 }
