@@ -1,9 +1,23 @@
-pluginManagement {
+6pluginManagement {
     repositories {
         **ARTIFACTORYREPOSITORY**
         gradlePluginPortal()
         google()
         mavenCentral()
+    }
+}
+
+buildscript {
+    repositories {
+        maven {
+            url "https://storage.googleapis.com/r8-releases/raw"
+        }
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools:r8:8.5.35'
     }
 }
 

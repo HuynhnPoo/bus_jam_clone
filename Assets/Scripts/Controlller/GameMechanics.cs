@@ -13,7 +13,9 @@ public static class GameMechanics
     public static void ProcessVehicalClick(VehicleController vehicalController)
     {
         // Debug.Log("thực hien di chuyển A");
+        if (GameManager.isGameOver) return;
 
+        if (GameManager.Instance. CheckGameOver()) return;
         if (!GameManager.Instance.gridManager.Board.CheckIfPathIsClear(vehicalController.vehicleData))
         {
 
@@ -40,8 +42,9 @@ public static class GameMechanics
     public static void MoveVehicleTween(VehicleController vehicle, System.Action<Transform> OnArrived = null)
     {
         if (vehicle == null || !movingVehicles.Add(vehicle)) return;
+        GridManager gridManager = GameManager.Instance.gridManager;
 
-        Transform targetSlot = GetNextAvailableSlot(vehicle.gameObject, GameManager.Instance.gridManager.WhiteSlots, GameManager.Instance.gridManager.slotOccupants);
+        Transform targetSlot = GetNextAvailableSlot(vehicle.gameObject, gridManager.WhiteSlots, gridManager.slotOccupants,gridManager.DefaultSlotCout);
 
         if (targetSlot == null)
         {
@@ -115,6 +118,7 @@ public static class GameMechanics
             vehicle.SetParkingSlot(targetSlot);
             GameManager.Instance.NotifyVehicles();
             OnArrived?.Invoke(targetSlot);
+            GameManager.Instance.CheckGameOver();
             movingVehicles.Remove(vehicle);
         });
 
@@ -162,17 +166,15 @@ public static class GameMechanics
         return viewPortPos.x < 0.5 ? -1 : 1;
     }
 
-    private static Transform GetNextAvailableSlot(GameObject vehicleObj, Transform[] whiteSlots, GameObject[] slotOccupants)
+    private static Transform GetNextAvailableSlot(GameObject vehicleObj, Transform[] whiteSlots, GameObject[] slotOccupants, int currenSlot)
     {
-        Debug.Log("hien thi"+whiteSlots+" 1 "+slotOccupants);
-        int count = Mathf.Min(whiteSlots.Length, slotOccupants.Length);
+        int maxLenght = Mathf.Min(whiteSlots.Length, slotOccupants.Length);
+        int count = Mathf.Clamp(currenSlot,0,maxLenght);
         for (int i = 0; i < count; i++)
         {
-            Debug.Log(whiteSlots[i].name + "vi tri" + whiteSlots[i].transform.position);
             if (slotOccupants[i] != null || whiteSlots[i] == null) continue;
 
             slotOccupants[i] = vehicleObj;
-            Debug.Log("slot  là " + slotOccupants[i]);
             return whiteSlots[i];
 
         }

@@ -4,42 +4,34 @@ using UnityEngine;
 
 public class NewGameBtn : ButtonBase
 {
+   
     private void OnEnable()
     {
-        GameManager.NewGame = PlayerPrefs.GetInt(Constans.newGameKey, 0) == 1;
-        Debug.Log("hien thi ra game moiw" + GameManager.NewGame);
-     //s   Debug.Log(UIManager.Instance.PausePanelGO.name + "la tên game đọc bật lên");
-        if (GameManager.NewGame)
+       // PlayerPrefs.DeleteKey(Constans.newGameKey);
+        bool hasPlayedBefore = PlayerPrefs.GetInt(Constans.newGameKey, 0) == 1;
+        GameManager.NewGame = hasPlayedBefore;
+
+        if (UIManager.Instance != null && UIManager.Instance.FirstUIGO != null)
+        {
+        Debug.Log(GameManager.NewGame+" "+ hasPlayedBefore);
+            // Lần đầu chưa chơi -> bật FirstUIGO; đã chơi rồi -> tắt FirstUIGO
+            UIManager.Instance.FirstUIGO.SetActive(hasPlayedBefore);
+        }
+    }
+
+    protected override void OnClick()
+    {
+        PlayerPrefs.SetInt(Constans.newGameKey, 1);
+        PlayerPrefs.Save();
+        GameManager.NewGame = false;
+
+        if (UIManager.Instance != null && UIManager.Instance.FirstUIGO != null)
         {
             UIManager.Instance.FirstUIGO.SetActive(false);
         }
-        else
-        {
-            UIManager.Instance.FirstUIGO.SetActive(true);
-        }
+
+        UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
     }
-    protected override void OnClick()
-    {
-       
-        if (GameManager.NewGame)
-        {
-            GameManager.NewGame = false;
-            int value = GameManager.NewGame ? 1 : 0;
-            PlayerPrefs.SetInt(Constans.newGameKey, value);
-
-            //UIManager.Instance.PausePanelGO.SetActive(true);
-
-            UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
-        }
-        else
-        {
-            GameManager.NewGame = true;
-           // UIManager.Instance.PausePanelGO.SetActive(true);
-            PlayerPrefs.SetInt(Constans.newGameKey, 1);
-            UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
-        }
-
-    }
-
 
 }
+

@@ -22,6 +22,13 @@ public static class Constans
     public static string gameOverKey = "Game Over!";
     public static string gameWonKey = "Win";
 
+    public static string coin_Reward_50 = "Coin_Reward_50";
+    public static string coin_Reward_100 = "Coin_Reward_100";
+    public static string coin_Reward_200 = "Coin_Reward_200";
+    public static string Unlock_Reward_Slot = "Unlock_Reward_Slot";
+
+
+
     // =============== sound=======
 
     public static string win_SFX = "Win_SFX";

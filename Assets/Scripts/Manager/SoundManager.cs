@@ -83,6 +83,7 @@ public class SoundManager : SingletonBase<SoundManager>
     {
         if (sfxDic.TryGetValue(nameClip, out AudioClip clip))
         {
+            Debug.Log("thuejc heine am thanh click");
             sfxSoucre.PlayOneShot(clip, sfxSoucre.volume);
         }
         else
@@ -93,6 +94,7 @@ public class SoundManager : SingletonBase<SoundManager>
 
     public void OnlResultSFX()
     {
+        Debug.Log("thuc hien am thanh");
         if (GameManager.isWon)
             PlaySfx(Constans.win_SFX);
         else if (GameManager.isGameOver)

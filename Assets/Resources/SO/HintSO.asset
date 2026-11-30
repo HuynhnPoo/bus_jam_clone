@@ -15,5 +15,5 @@ MonoBehaviour:
   namePowerup: 
   imgPowerup: {fileID: 539171801, guid: 48e869ac6f47ff842a7a2c894f00b44b, type: 3}
   BoostType: 1
-  price: 1000
+  price: 800
   amount: 1

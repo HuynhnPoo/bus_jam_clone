@@ -24,11 +24,22 @@ public class SwitcheToggle : MonoBehaviour
     void Start()
     {
         toggle = GetComponent<Toggle>();
+        HanderVisual(toggle.isOn);
+
         toggle.onValueChanged.AddListener(OnToggleChanged);
-        OnToggleChanged(toggle.isOn);
     }
 
     public void OnToggleChanged(bool isOn)
+    {
+        HanderVisual(isOn);
+#if UNITY_ANDROID || UNITY_IOS
+       if (isOn)
+            Handheld.Vibrate();  //bật rung 
+#endif
+
+    }
+
+    void HanderVisual(bool isOn)
     {
         float targetX = isOn ? offsetPositionX : -offsetPositionX;
         Vector2 newPos = posCheckMark.anchoredPosition;
@@ -36,12 +47,6 @@ public class SwitcheToggle : MonoBehaviour
         posCheckMark.anchoredPosition = newPos;
 
         backgoundImg.sprite = isOn ? onSprite : offSprite;
-
-#if UNITY_ANDROID || UNITY_IOS
-       if (isOn)
-            Handheld.Vibrate();  //bật rung 
-#endif
-
     }
     
 }

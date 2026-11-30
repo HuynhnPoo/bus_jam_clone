@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using DG.Tweening;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -28,6 +29,15 @@ public class VisualVehical : MonoBehaviour
 {
     [SerializeField] private MeshRenderer meshRenderers;
     MaterialPropertyBlock propertyBlock;
+    private Vector3 _startScale;
+    private Vector3 _startPos;
+
+    private Vector3 _targetScale;
+    private Vector3 _targetPos;
+    int _duration = 1;
+
+    private  Sequence _sequence;
+
     public void SetupVehicle(Color color)
     {
         if (propertyBlock == null) return;
@@ -41,7 +51,28 @@ public class VisualVehical : MonoBehaviour
     {
         meshRenderers = GetComponent<MeshRenderer>();
         propertyBlock = new MaterialPropertyBlock(); // khoi tạo 
+
+        _startPos = transform.localPosition;
+        _startScale = transform.localScale;
+    }
+    private void OnEnable()
+    {
+        _sequence?.Kill();
+        _targetPos = _startPos + Vector3.up *0.1f;
+        
+        _targetScale= _startScale *1.05f;
+        _sequence = DOTween.Sequence();
+        _sequence.Append(this.transform.DOScale(_targetScale, _duration))
+            .Join(this.transform.DOLocalMove(_targetPos, _duration))
+            .SetLoops(-1,LoopType.Yoyo);
     }
 
-  
+    private void OnDisable()
+    {
+        _sequence?.Kill();
+        _sequence = null;
+        transform.localScale = _startScale;
+            transform.position = _startPos;
+
+    }
 }

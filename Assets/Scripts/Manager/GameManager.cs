@@ -20,7 +20,7 @@ public class GameManager : SingletonBase<GameManager>
     // public static bool NewGame { get; set; } = true;
     public int LevelIndex { set; get; } = 0;
 
-   // [Header("system coin")]
+    // [Header("system coin")]
     public int ReachedCoin { set; get; } = 0; //  sửa lí khi dat được khi kêt thúc game
     public int curentCoin { set; get; } = 0; //  hiển thị trong
     public int totalCoin { set; get; } = 0; // tông vôit
@@ -29,8 +29,6 @@ public class GameManager : SingletonBase<GameManager>
     //  public int totalLevel { set; get; } =
 
     public string GameResutsStr = "";
-
-
 
     [Header("system")]
     public VehicleController CurrentLoadingVehicle;
@@ -58,6 +56,10 @@ public class GameManager : SingletonBase<GameManager>
         EventManager.Subscribe(EventGameType.GameOver, HanderResultStr);
         EventManager.Subscribe(EventGameType.GameWon, HanderResultStr);
 
+    }
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.A)) Debug.Log("hien thi log"+ LinePperson.Count +" " + LinePperson[0]);
     }
 
     private void OnSceneLoad(Scene scene, LoadSceneMode sceneMode)
@@ -135,7 +137,7 @@ public class GameManager : SingletonBase<GameManager>
             .OnComplete(() => Camera.main.transform.localPosition = originalCameraPos);
 
 #if UNITY_ANDROID || UNITY_IOS
-         Handheld.Vibrate();
+        Handheld.Vibrate();
 #endif
     }
     public void TogglePause()
@@ -160,4 +162,29 @@ public class GameManager : SingletonBase<GameManager>
             ReachedCoin = 20;
         }
     }
+
+    public bool CheckGameOver()
+    {
+        int maxSlots =Mathf.Min(gridManager.DefaultSlotCout,gridManager.slotOccupants.Length);
+        int occupiedSlots = 0;
+
+        for (int i = 0; i < maxSlots; i++)
+        {
+            if (gridManager.slotOccupants[i] != null)
+            {
+                occupiedSlots++;
+            }
+        }
+
+        bool hasWaitingPeople =GameManager.Instance.LinePperson.Count > 0;
+       // Debug.Log(GameManager.Instance.LinePperson[0].);
+
+        if(maxSlots<=occupiedSlots && hasWaitingPeople)
+        {
+            GameManager.isGameOver = true;
+            return true;
+        }
+        return false;
+
+    }   
 }

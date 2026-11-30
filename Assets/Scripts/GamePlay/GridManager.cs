@@ -25,6 +25,10 @@ public class GridManager : MonoBehaviour
     public Board Board { get; private set; }
     public RedoBoost RedoBoost => redoBoost;
 
+
+    [Header("system slot")]
+    private int defaultSlotCout = 4;
+    public int DefaultSlotCout => defaultSlotCout;
     [SerializeField] private Transform[] whiteSlots = new Transform[5];
     public Transform[] WhiteSlots => whiteSlots;
     public GameObject[] slotOccupants { private set; get; }
@@ -45,6 +49,10 @@ public class GridManager : MonoBehaviour
         slotOccupants = new GameObject[whiteSlots.Length];
         posFirtsPerson = holderPerson.transform.position;
     }
+    public void ActiveNextSlot()
+    {
+        defaultSlotCout++;
+    }
 
     public void Spawn(LevelData levelData)
     {
@@ -56,7 +64,8 @@ public class GridManager : MonoBehaviour
         // 1. Tạo logic Board (màu thật được random ở bước này)
         LevelGenerator.RebuildColorsAndPeople(levelData.vehicles, levelData.personGroups);
         Board = Board.FromLevelData(levelData);
-
+        
+        defaultSlotCout = 3;
         // 2. Sinh xe
         SpawnGrid();
 
@@ -105,6 +114,7 @@ public class GridManager : MonoBehaviour
     void SpawnPersonGroup()
     {
         int totalsGroupPerson = 0;
+        GameManager.Instance.LinePperson.Clear();
 
         foreach (var personGroup in levelData.personGroups)
         {
@@ -123,6 +133,7 @@ public class GridManager : MonoBehaviour
                     personVisual.Setup(personColor, personGroup.groupPersonId);
 
                 totalsGroupPerson++;
+
                 GameManager.Instance.LinePperson.Add(personObj);
             }
         }

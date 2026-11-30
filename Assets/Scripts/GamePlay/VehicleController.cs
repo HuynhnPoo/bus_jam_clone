@@ -57,7 +57,7 @@ public class VehicleController : MonoBehaviour
         //  Debug.Log("hien thi ra ten " + gameObject.name);
 
         // if (Time.time - lastSelectTime < selectCooldown) return;
-        Debug.Log("thông số của xe" + vehicleData.length + "so ngưởi" + vehicleData.capacity);
+       // Debug.Log("thông số của xe" + vehicleData.length + "so ngưởi" + vehicleData.capacity);
         if (vehicleController != null && vehicleController != this)
             return;
 
@@ -110,6 +110,9 @@ public class VehicleController : MonoBehaviour
     public bool CheckColorPerson()
     {
         // Debug.Log($"[CheckColor] Xe {vehicleData.id}: IsLoading={IsLoading}, checkRoutine={(checkRoutine != null)}, IsFull={vehicleData.IsFull}, LinePerson.Count={GameManager.Instance.LinePperson.Count}");
+
+        
+        
         if (!IsArrived || CurrentSlot == null) return false;
 
 
@@ -130,7 +133,9 @@ public class VehicleController : MonoBehaviour
         {
             return false;
         }
+        Debug.Log($"{GameManager.Instance.LinePperson[0]}");
         PersonVisual person = GameManager.Instance.LinePperson[0].GetComponentInChildren<PersonVisual>();
+       
 
         if (person.ColorPerson != vehicleData.color) return false;
 
@@ -263,6 +268,8 @@ public class VehicleController : MonoBehaviour
         // QUAN TRỌNG:
         // Kiểm tra lại tất cả xe đã đỗ sau khi nhóm người hiện tại kết thúc.
         GameManager.Instance.NotifyVehicles();
+        GameManager.Instance.CheckGameOver();
+
     }
 
 

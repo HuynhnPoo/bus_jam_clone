@@ -1,13 +1,13 @@
 <dependencies>
   <packages>
     <package>com.google.android.gms:play-services-ads-identifier:18.1.0</package>
-    <package>com.unity3d.ads-mediation:admob-adapter:5.20.0</package>
-    <package>com.unity3d.ads-mediation:mediation-sdk:9.7.0</package>
-    <package>com.unity3d.ads-mediation:unityads-adapter:5.16.0</package>
+    <package>com.unity3d.ads-mediation:admob-adapter:5.18.0</package>
+    <package>com.unity3d.ads-mediation:mediation-sdk:9.8.0</package>
+    <package>com.unity3d.ads-mediation:unityads-adapter:5.17.0</package>
   </packages>
   <files />
   <settings>
-    <setting name="androidAbis" value="armeabi-v7a" />
+    <setting name="androidAbis" value="arm64-v8a,armeabi-v7a" />
     <setting name="bundleId" value="com.DefaultCompany.car_jam_clone" />
     <setting name="explodeAars" value="True" />
     <setting name="gradleBuildEnabled" value="True" />

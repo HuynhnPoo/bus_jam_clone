@@ -12,15 +12,18 @@ public abstract class ButtonBase : MonoBehaviour
         this.button = GetComponent<Button>();
     }
     // Start is called before the first frame update
-   protected virtual void Start()
+    protected virtual void Start()
     {
-       this.AddListener();
+        this.AddListener();
     }
 
     protected virtual void AddListener()
     {
-        this.button.onClick.AddListener(this.OnClick);
-        SoundManager.Instance.PlaySfx(Constans.click_SFX);
+        this.button.onClick.AddListener(() =>
+        {
+            SoundManager.Instance.PlaySfx(Constans.click_SFX);
+            this.OnClick();
+        });
     }
     protected abstract void OnClick();
 }

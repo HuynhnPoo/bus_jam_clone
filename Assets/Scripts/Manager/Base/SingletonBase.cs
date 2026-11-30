@@ -96,8 +96,9 @@ public class SingletonBase<T> : MonoBehaviour where T : MonoBehaviour
         }
 
         instance = this as T;
+       this.transform.SetParent(null);
 
-        DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(this.gameObject);
     }
 
     protected virtual void OnDestroy()
