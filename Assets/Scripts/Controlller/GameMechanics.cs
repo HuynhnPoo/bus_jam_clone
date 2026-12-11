@@ -8,20 +8,20 @@ public static class GameMechanics
 {
     // click di chuyển xe
     private static HashSet<VehicleController> movingVehicles = new HashSet<VehicleController>();
-    static float timeVehicleTween = 1;
+    //static float timeVehicleTween = 1;
     static float roadVehicle;
     public static void ProcessVehicalClick(VehicleController vehicalController)
     {
         // Debug.Log("thực hien di chuyển A");
         if (GameManager.isGameOver) return;
 
-        if (GameManager.Instance. CheckGameOver()) return;
+        if (GameManager.Instance.CheckGameOver()) return;
         if (!GameManager.Instance.gridManager.Board.CheckIfPathIsClear(vehicalController.vehicleData))
         {
 
-            
-             Debug.LogWarning("xe bị cản không thể di chuyển được " + vehicalController.vehicleData.id);
-            GameManager.Instance.CameraShaking(0.4f,0.2f);
+
+            Debug.LogWarning("xe bị cản không thể di chuyển được " + vehicalController.vehicleData.id);
+            GameManager.Instance.CameraShaking(0.4f, 0.2f);
             return;
 
         }
@@ -44,7 +44,7 @@ public static class GameMechanics
         if (vehicle == null || !movingVehicles.Add(vehicle)) return;
         GridManager gridManager = GameManager.Instance.gridManager;
 
-        Transform targetSlot = GetNextAvailableSlot(vehicle.gameObject, gridManager.WhiteSlots, gridManager.slotOccupants,gridManager.DefaultSlotCout);
+        Transform targetSlot = GetNextAvailableSlot(vehicle.gameObject, gridManager.WhiteSlots, gridManager.slotOccupants, gridManager.DefaultSlotCout);
 
         if (targetSlot == null)
         {
@@ -112,7 +112,7 @@ public static class GameMechanics
         // Callback hoàn tất chung khi xe đến nơi
         vehicleSeq.OnComplete(() =>
         {
-            vehicle.transform.position = targetSlot.position + new Vector3(0, 1,0);
+            vehicle.transform.position = targetSlot.position + new Vector3(0, 1, 0);
             vehicle.transform.eulerAngles = new Vector3(0, -90, 90);
 
             vehicle.SetParkingSlot(targetSlot);
@@ -169,7 +169,7 @@ public static class GameMechanics
     private static Transform GetNextAvailableSlot(GameObject vehicleObj, Transform[] whiteSlots, GameObject[] slotOccupants, int currenSlot)
     {
         int maxLenght = Mathf.Min(whiteSlots.Length, slotOccupants.Length);
-        int count = Mathf.Clamp(currenSlot,0,maxLenght);
+        int count = Mathf.Clamp(currenSlot, 0, maxLenght);
         for (int i = 0; i < count; i++)
         {
             if (slotOccupants[i] != null || whiteSlots[i] == null) continue;
@@ -249,6 +249,7 @@ public static class GameMechanics
         GameManager.Instance.curentCoin += value;
     }
 
+  
     public static bool CanClaimToday()
     {
         string lastDateStr = PlayerPrefs.GetString(Constans.PREF_LAST_DATE, "");

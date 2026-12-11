@@ -12,543 +12,148 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e4a26d5607591f48a1dfc0595b11bb0, type: 3}
   m_Name: Level_011
   m_EditorClassIdentifier: 
-  width: 9
-  height: 9
+  width: 5
+  height: 5
   cellSize: 2
   spacing: 1
   levelIndex: 11
   time: 60
+  vehicleScale: 1
   difficulty: 0
   vehicles:
   - vehicleId: 0
-    capacity: 8
-    length: 3
-    gridPostion: {x: 7, y: 8, z: 0}
-    direction: 1
+    capacity: 4
+    length: 1
+    colorKey: 0
+    gridPostion: {x: 0, y: 0, z: 0}
+    direction: 2
   - vehicleId: 1
     capacity: 4
     length: 1
-    gridPostion: {x: 2, y: 0, z: 0}
-    direction: 0
+    colorKey: 1
+    gridPostion: {x: 4, y: 4, z: 0}
+    direction: 3
   - vehicleId: 2
     capacity: 4
     length: 1
-    gridPostion: {x: 1, y: 8, z: 0}
+    colorKey: 2
+    gridPostion: {x: 0, y: 4, z: 0}
     direction: 1
   - vehicleId: 3
-    capacity: 8
-    length: 3
-    gridPostion: {x: 0, y: 7, z: 0}
+    capacity: 4
+    length: 1
+    colorKey: 3
+    gridPostion: {x: 1, y: 0, z: 0}
     direction: 2
   - vehicleId: 4
     capacity: 4
     length: 1
-    gridPostion: {x: 8, y: 8, z: 0}
+    colorKey: 4
+    gridPostion: {x: 1, y: 4, z: 0}
     direction: 1
   - vehicleId: 5
     capacity: 4
     length: 1
-    gridPostion: {x: 0, y: 6, z: 0}
-    direction: 2
+    colorKey: 5
+    gridPostion: {x: 4, y: 3, z: 0}
+    direction: 1
   - vehicleId: 6
-    capacity: 4
-    length: 1
-    gridPostion: {x: 8, y: 3, z: 0}
+    capacity: 8
+    length: 3
+    colorKey: 0
+    gridPostion: {x: 4, y: 0, z: 0}
     direction: 3
   - vehicleId: 7
     capacity: 4
     length: 1
-    gridPostion: {x: 8, y: 2, z: 0}
-    direction: 3
+    colorKey: 1
+    gridPostion: {x: 2, y: 1, z: 0}
+    direction: 0
   - vehicleId: 8
-    capacity: 6
-    length: 2
-    gridPostion: {x: 7, y: 2, z: 0}
-    direction: 3
+    capacity: 4
+    length: 1
+    colorKey: 2
+    gridPostion: {x: 4, y: 1, z: 0}
+    direction: 0
   - vehicleId: 9
-    capacity: 8
-    length: 3
-    gridPostion: {x: 6, y: 8, z: 0}
-    direction: 1
+    capacity: 4
+    length: 1
+    colorKey: 3
+    gridPostion: {x: 3, y: 3, z: 0}
+    direction: 3
   - vehicleId: 10
     capacity: 4
     length: 1
-    gridPostion: {x: 8, y: 0, z: 0}
-    direction: 3
+    colorKey: 4
+    gridPostion: {x: 3, y: 1, z: 0}
+    direction: 0
   - vehicleId: 11
     capacity: 4
     length: 1
-    gridPostion: {x: 5, y: 8, z: 0}
+    colorKey: 5
+    gridPostion: {x: 0, y: 3, z: 0}
     direction: 1
   - vehicleId: 12
     capacity: 4
     length: 1
-    gridPostion: {x: 8, y: 4, z: 0}
+    colorKey: 0
+    gridPostion: {x: 1, y: 1, z: 0}
     direction: 3
   - vehicleId: 13
-    capacity: 4
-    length: 1
-    gridPostion: {x: 6, y: 5, z: 0}
-    direction: 1
-  - vehicleId: 14
-    capacity: 4
-    length: 1
-    gridPostion: {x: 0, y: 2, z: 0}
+    capacity: 6
+    length: 2
+    colorKey: 1
+    gridPostion: {x: 2, y: 4, z: 0}
     direction: 2
+  - vehicleId: 14
+    capacity: 6
+    length: 2
+    colorKey: 2
+    gridPostion: {x: 1, y: 2, z: 0}
+    direction: 0
   - vehicleId: 15
     capacity: 4
     length: 1
-    gridPostion: {x: 0, y: 0, z: 0}
+    colorKey: 3
+    gridPostion: {x: 2, y: 2, z: 0}
     direction: 0
   - vehicleId: 16
     capacity: 4
     length: 1
-    gridPostion: {x: 4, y: 8, z: 0}
-    direction: 1
+    colorKey: 4
+    gridPostion: {x: 2, y: 3, z: 0}
+    direction: 2
   - vehicleId: 17
-    capacity: 4
-    length: 1
-    gridPostion: {x: 0, y: 8, z: 0}
-    direction: 2
+    capacity: 6
+    length: 2
+    colorKey: 5
+    gridPostion: {x: 0, y: 2, z: 0}
+    direction: 1
   - vehicleId: 18
-    capacity: 4
-    length: 1
-    gridPostion: {x: 5, y: 2, z: 0}
-    direction: 3
-  - vehicleId: 19
-    capacity: 4
-    length: 1
-    gridPostion: {x: 8, y: 1, z: 0}
-    direction: 0
-  - vehicleId: 20
-    capacity: 4
-    length: 1
-    gridPostion: {x: 8, y: 7, z: 0}
-    direction: 1
-  - vehicleId: 21
     capacity: 6
     length: 2
-    gridPostion: {x: 3, y: 8, z: 0}
-    direction: 3
-  - vehicleId: 22
-    capacity: 6
-    length: 2
-    gridPostion: {x: 7, y: 1, z: 0}
-    direction: 3
-  - vehicleId: 23
-    capacity: 4
-    length: 1
-    gridPostion: {x: 1, y: 2, z: 0}
-    direction: 2
-  - vehicleId: 24
-    capacity: 4
-    length: 1
-    gridPostion: {x: 8, y: 6, z: 0}
-    direction: 3
-  - vehicleId: 25
-    capacity: 4
-    length: 1
-    gridPostion: {x: 4, y: 7, z: 0}
-    direction: 1
-  - vehicleId: 26
-    capacity: 6
-    length: 2
-    gridPostion: {x: 2, y: 6, z: 0}
-    direction: 1
-  - vehicleId: 27
-    capacity: 4
-    length: 1
-    gridPostion: {x: 0, y: 5, z: 0}
-    direction: 2
-  - vehicleId: 28
-    capacity: 4
-    length: 1
-    gridPostion: {x: 5, y: 7, z: 0}
-    direction: 1
-  - vehicleId: 29
-    capacity: 4
-    length: 1
-    gridPostion: {x: 7, y: 3, z: 0}
-    direction: 3
-  - vehicleId: 30
-    capacity: 8
-    length: 3
-    gridPostion: {x: 0, y: 3, z: 0}
-    direction: 2
-  - vehicleId: 31
-    capacity: 4
-    length: 1
-    gridPostion: {x: 7, y: 0, z: 0}
-    direction: 3
-  - vehicleId: 32
-    capacity: 4
-    length: 1
-    gridPostion: {x: 6, y: 4, z: 0}
-    direction: 1
-  - vehicleId: 33
-    capacity: 4
-    length: 1
-    gridPostion: {x: 5, y: 1, z: 0}
-    direction: 3
-  - vehicleId: 34
-    capacity: 4
-    length: 1
-    gridPostion: {x: 2, y: 2, z: 0}
-    direction: 2
-  - vehicleId: 35
-    capacity: 6
-    length: 2
-    gridPostion: {x: 4, y: 0, z: 0}
-    direction: 0
-  - vehicleId: 36
-    capacity: 4
-    length: 1
-    gridPostion: {x: 8, y: 5, z: 0}
-    direction: 1
-  - vehicleId: 37
-    capacity: 4
-    length: 1
-    gridPostion: {x: 7, y: 4, z: 0}
-    direction: 0
-  - vehicleId: 38
-    capacity: 4
-    length: 1
-    gridPostion: {x: 3, y: 1, z: 0}
-    direction: 3
-  - vehicleId: 39
-    capacity: 4
-    length: 1
-    gridPostion: {x: 1, y: 0, z: 0}
-    direction: 0
-  - vehicleId: 40
-    capacity: 4
-    length: 1
-    gridPostion: {x: 3, y: 0, z: 0}
-    direction: 0
-  - vehicleId: 41
-    capacity: 4
-    length: 1
-    gridPostion: {x: 7, y: 5, z: 0}
-    direction: 0
-  - vehicleId: 42
-    capacity: 4
-    length: 1
-    gridPostion: {x: 3, y: 7, z: 0}
-    direction: 3
-  - vehicleId: 43
-    capacity: 4
-    length: 1
-    gridPostion: {x: 6, y: 3, z: 0}
-    direction: 3
-  - vehicleId: 44
-    capacity: 4
-    length: 1
-    gridPostion: {x: 4, y: 6, z: 0}
-    direction: 1
-  - vehicleId: 45
-    capacity: 6
-    length: 2
-    gridPostion: {x: 5, y: 6, z: 0}
-    direction: 1
-  - vehicleId: 46
-    capacity: 4
-    length: 1
-    gridPostion: {x: 0, y: 4, z: 0}
-    direction: 1
-  - vehicleId: 47
-    capacity: 6
-    length: 2
-    gridPostion: {x: 6, y: 0, z: 0}
-    direction: 3
-  - vehicleId: 48
-    capacity: 8
-    length: 3
-    gridPostion: {x: 0, y: 1, z: 0}
-    direction: 2
-  - vehicleId: 49
-    capacity: 4
-    length: 1
-    gridPostion: {x: 5, y: 4, z: 0}
-    direction: 1
-  - vehicleId: 50
-    capacity: 6
-    length: 2
-    gridPostion: {x: 3, y: 2, z: 0}
-    direction: 0
-  - vehicleId: 51
-    capacity: 4
-    length: 1
+    colorKey: 0
     gridPostion: {x: 4, y: 2, z: 0}
     direction: 3
-  - vehicleId: 52
-    capacity: 6
-    length: 2
-    gridPostion: {x: 4, y: 3, z: 0}
-    direction: 2
-  - vehicleId: 53
-    capacity: 4
-    length: 1
-    gridPostion: {x: 1, y: 4, z: 0}
-    direction: 0
-  - vehicleId: 54
-    capacity: 6
-    length: 2
-    gridPostion: {x: 4, y: 5, z: 0}
-    direction: 3
-  - vehicleId: 55
-    capacity: 4
-    length: 1
-    gridPostion: {x: 4, y: 4, z: 0}
-    direction: 1
-  - vehicleId: 56
-    capacity: 6
-    length: 2
-    gridPostion: {x: 1, y: 5, z: 0}
-    direction: 0
-  - vehicleId: 57
-    capacity: 6
-    length: 2
-    gridPostion: {x: 2, y: 4, z: 0}
-    direction: 2
-  - vehicleId: 58
-    capacity: 4
-    length: 1
-    gridPostion: {x: 3, y: 6, z: 0}
-    direction: 0
   personGroups:
   - groupPersonId: 0
-    Count: 8
-    slotPosition: {x: 7, y: 9, z: 0}
-    ownerVehicleId: 0
+    Count: 14
+    colorKey: 2
   - groupPersonId: 1
-    Count: 4
-    slotPosition: {x: 2, y: -1, z: 0}
-    ownerVehicleId: 1
+    Count: 12
+    colorKey: 0
   - groupPersonId: 2
-    Count: 4
-    slotPosition: {x: 1, y: 9, z: 0}
-    ownerVehicleId: 2
+    Count: 10
+    colorKey: 0
   - groupPersonId: 3
-    Count: 8
-    slotPosition: {x: -1, y: 7, z: 0}
-    ownerVehicleId: 3
+    Count: 14
+    colorKey: 5
   - groupPersonId: 4
-    Count: 4
-    slotPosition: {x: 8, y: 9, z: 0}
-    ownerVehicleId: 4
+    Count: 12
+    colorKey: 4
   - groupPersonId: 5
-    Count: 4
-    slotPosition: {x: -1, y: 6, z: 0}
-    ownerVehicleId: 5
+    Count: 12
+    colorKey: 3
   - groupPersonId: 6
-    Count: 4
-    slotPosition: {x: 9, y: 3, z: 0}
-    ownerVehicleId: 6
-  - groupPersonId: 7
-    Count: 4
-    slotPosition: {x: 9, y: 2, z: 0}
-    ownerVehicleId: 7
-  - groupPersonId: 8
-    Count: 6
-    slotPosition: {x: 9, y: 2, z: 0}
-    ownerVehicleId: 8
-  - groupPersonId: 9
-    Count: 8
-    slotPosition: {x: 6, y: 9, z: 0}
-    ownerVehicleId: 9
-  - groupPersonId: 10
-    Count: 4
-    slotPosition: {x: 9, y: 0, z: 0}
-    ownerVehicleId: 10
-  - groupPersonId: 11
-    Count: 4
-    slotPosition: {x: 5, y: 9, z: 0}
-    ownerVehicleId: 11
-  - groupPersonId: 12
-    Count: 4
-    slotPosition: {x: 9, y: 4, z: 0}
-    ownerVehicleId: 12
-  - groupPersonId: 13
-    Count: 4
-    slotPosition: {x: 6, y: 9, z: 0}
-    ownerVehicleId: 13
-  - groupPersonId: 14
-    Count: 4
-    slotPosition: {x: -1, y: 2, z: 0}
-    ownerVehicleId: 14
-  - groupPersonId: 15
-    Count: 4
-    slotPosition: {x: 0, y: -1, z: 0}
-    ownerVehicleId: 15
-  - groupPersonId: 16
-    Count: 4
-    slotPosition: {x: 4, y: 9, z: 0}
-    ownerVehicleId: 16
-  - groupPersonId: 17
-    Count: 4
-    slotPosition: {x: -1, y: 8, z: 0}
-    ownerVehicleId: 17
-  - groupPersonId: 18
-    Count: 4
-    slotPosition: {x: 9, y: 2, z: 0}
-    ownerVehicleId: 18
-  - groupPersonId: 19
-    Count: 4
-    slotPosition: {x: 8, y: -1, z: 0}
-    ownerVehicleId: 19
-  - groupPersonId: 20
-    Count: 4
-    slotPosition: {x: 8, y: 9, z: 0}
-    ownerVehicleId: 20
-  - groupPersonId: 21
-    Count: 6
-    slotPosition: {x: 9, y: 8, z: 0}
-    ownerVehicleId: 21
-  - groupPersonId: 22
-    Count: 6
-    slotPosition: {x: 9, y: 1, z: 0}
-    ownerVehicleId: 22
-  - groupPersonId: 23
-    Count: 4
-    slotPosition: {x: -1, y: 2, z: 0}
-    ownerVehicleId: 23
-  - groupPersonId: 24
-    Count: 4
-    slotPosition: {x: 9, y: 6, z: 0}
-    ownerVehicleId: 24
-  - groupPersonId: 25
-    Count: 4
-    slotPosition: {x: 4, y: 9, z: 0}
-    ownerVehicleId: 25
-  - groupPersonId: 26
-    Count: 6
-    slotPosition: {x: 2, y: 9, z: 0}
-    ownerVehicleId: 26
-  - groupPersonId: 27
-    Count: 4
-    slotPosition: {x: -1, y: 5, z: 0}
-    ownerVehicleId: 27
-  - groupPersonId: 28
-    Count: 4
-    slotPosition: {x: 5, y: 9, z: 0}
-    ownerVehicleId: 28
-  - groupPersonId: 29
-    Count: 4
-    slotPosition: {x: 9, y: 3, z: 0}
-    ownerVehicleId: 29
-  - groupPersonId: 30
-    Count: 8
-    slotPosition: {x: -1, y: 3, z: 0}
-    ownerVehicleId: 30
-  - groupPersonId: 31
-    Count: 4
-    slotPosition: {x: 9, y: 0, z: 0}
-    ownerVehicleId: 31
-  - groupPersonId: 32
-    Count: 4
-    slotPosition: {x: 6, y: 9, z: 0}
-    ownerVehicleId: 32
-  - groupPersonId: 33
-    Count: 4
-    slotPosition: {x: 9, y: 1, z: 0}
-    ownerVehicleId: 33
-  - groupPersonId: 34
-    Count: 4
-    slotPosition: {x: -1, y: 2, z: 0}
-    ownerVehicleId: 34
-  - groupPersonId: 35
-    Count: 6
-    slotPosition: {x: 4, y: -1, z: 0}
-    ownerVehicleId: 35
-  - groupPersonId: 36
-    Count: 4
-    slotPosition: {x: 8, y: 9, z: 0}
-    ownerVehicleId: 36
-  - groupPersonId: 37
-    Count: 4
-    slotPosition: {x: 7, y: -1, z: 0}
-    ownerVehicleId: 37
-  - groupPersonId: 38
-    Count: 4
-    slotPosition: {x: 9, y: 1, z: 0}
-    ownerVehicleId: 38
-  - groupPersonId: 39
-    Count: 4
-    slotPosition: {x: 1, y: -1, z: 0}
-    ownerVehicleId: 39
-  - groupPersonId: 40
-    Count: 4
-    slotPosition: {x: 3, y: -1, z: 0}
-    ownerVehicleId: 40
-  - groupPersonId: 41
-    Count: 4
-    slotPosition: {x: 7, y: -1, z: 0}
-    ownerVehicleId: 41
-  - groupPersonId: 42
-    Count: 4
-    slotPosition: {x: 9, y: 7, z: 0}
-    ownerVehicleId: 42
-  - groupPersonId: 43
-    Count: 4
-    slotPosition: {x: 9, y: 3, z: 0}
-    ownerVehicleId: 43
-  - groupPersonId: 44
-    Count: 4
-    slotPosition: {x: 4, y: 9, z: 0}
-    ownerVehicleId: 44
-  - groupPersonId: 45
-    Count: 6
-    slotPosition: {x: 5, y: 9, z: 0}
-    ownerVehicleId: 45
-  - groupPersonId: 46
-    Count: 4
-    slotPosition: {x: 0, y: 9, z: 0}
-    ownerVehicleId: 46
-  - groupPersonId: 47
-    Count: 6
-    slotPosition: {x: 9, y: 0, z: 0}
-    ownerVehicleId: 47
-  - groupPersonId: 48
-    Count: 8
-    slotPosition: {x: -1, y: 1, z: 0}
-    ownerVehicleId: 48
-  - groupPersonId: 49
-    Count: 4
-    slotPosition: {x: 5, y: 9, z: 0}
-    ownerVehicleId: 49
-  - groupPersonId: 50
-    Count: 6
-    slotPosition: {x: 3, y: -1, z: 0}
-    ownerVehicleId: 50
-  - groupPersonId: 51
-    Count: 4
-    slotPosition: {x: 9, y: 2, z: 0}
-    ownerVehicleId: 51
-  - groupPersonId: 52
-    Count: 6
-    slotPosition: {x: -1, y: 3, z: 0}
-    ownerVehicleId: 52
-  - groupPersonId: 53
-    Count: 4
-    slotPosition: {x: 1, y: -1, z: 0}
-    ownerVehicleId: 53
-  - groupPersonId: 54
-    Count: 6
-    slotPosition: {x: 9, y: 5, z: 0}
-    ownerVehicleId: 54
-  - groupPersonId: 55
-    Count: 4
-    slotPosition: {x: 4, y: 9, z: 0}
-    ownerVehicleId: 55
-  - groupPersonId: 56
-    Count: 6
-    slotPosition: {x: 1, y: -1, z: 0}
-    ownerVehicleId: 56
-  - groupPersonId: 57
-    Count: 6
-    slotPosition: {x: -1, y: 4, z: 0}
-    ownerVehicleId: 57
-  - groupPersonId: 58
-    Count: 4
-    slotPosition: {x: 3, y: -1, z: 0}
-    ownerVehicleId: 58
+    Count: 14
+    colorKey: 1

@@ -65,7 +65,7 @@ public class GridManager : MonoBehaviour
         LevelGenerator.RebuildColorsAndPeople(levelData.vehicles, levelData.personGroups);
         Board = Board.FromLevelData(levelData);
         
-        defaultSlotCout = 3;
+        defaultSlotCout = 4;
         // 2. Sinh xe
         SpawnGrid();
 

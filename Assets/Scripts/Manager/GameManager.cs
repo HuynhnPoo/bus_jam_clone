@@ -16,6 +16,7 @@ public class GameManager : SingletonBase<GameManager>
 
     public static bool isGameOver { get; set; } = false;
     public static bool isWon { get; set; } = false;
+    public bool IsUnlockSlot { set; get; } = false;
 
     // public static bool NewGame { get; set; } = true;
     public int LevelIndex { set; get; } = 0;
@@ -26,7 +27,6 @@ public class GameManager : SingletonBase<GameManager>
     public int totalCoin { set; get; } = 0; // tông vôit
     public int curentLevel { set; get; } = 0;
 
-    //  public int totalLevel { set; get; } =
 
     public string GameResutsStr = "";
 
@@ -51,12 +51,15 @@ public class GameManager : SingletonBase<GameManager>
         SceneManager.sceneLoaded += OnSceneLoad;
 
         totalCoin = PlayerPrefs.GetInt(Constans.coinSaveKey, 0);
-        Debug.Log("toatl coin dduwojc luuw laf " + totalCoin);
+       // Debug.Log("toatl coin dduwojc luuw laf " + totalCoin);
 
         EventManager.Subscribe(EventGameType.GameOver, HanderResultStr);
         EventManager.Subscribe(EventGameType.GameWon, HanderResultStr);
 
     }
+    
+   
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.A)) Debug.Log("hien thi log"+ LinePperson.Count +" " + LinePperson[0]);
@@ -73,6 +76,7 @@ public class GameManager : SingletonBase<GameManager>
             isGameOver = false;
             isWon = false;
             curentCoin = 0;
+            IsUnlockSlot = false;
 
             gridManager = FindFirstObjectByType<GridManager>();
         }

@@ -37,6 +37,15 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+    "com.unity.external-dependency-manager": {
+      "version": "2.1.1",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
     "com.unity.feature.development": {
       "version": "1.0.1",
       "depth": 0,
@@ -154,7 +163,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.services.levelplay": {
-      "version": "9.6.0",
+      "version": "9.7.1",
       "depth": 0,
       "source": "registry",
       "dependencies": {

@@ -6,9 +6,11 @@ using UnityEngine.UI;
 public class WatchVideoRewardButton : ButtonBase
 {
     [SerializeField] private string placementNameID;
+    //[SerializeField] private CoinSpawner coinSpawner;
 
     protected override void OnClick()
     {
        LevelPlaySample.Instance.Reward.ShowingAds(placementNameID);
+       
     }
 }

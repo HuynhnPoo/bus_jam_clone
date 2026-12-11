@@ -1,4 +1,4 @@
-6pluginManagement {
+pluginManagement {
     repositories {
         **ARTIFACTORYREPOSITORY**
         gradlePluginPortal()

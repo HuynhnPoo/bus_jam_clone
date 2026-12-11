@@ -12,166 +12,79 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e4a26d5607591f48a1dfc0595b11bb0, type: 3}
   m_Name: Level_004
   m_EditorClassIdentifier: 
-  width: 6
-  height: 6
-  cellSize: 1.19
-  spacing: 1.08
-  levelIndex: 1
-  time: 0
-  vehicleScale: 0.73
+  width: 3
+  height: 3
+  cellSize: 2
+  spacing: 1
+  levelIndex: 4
+  time: 60
+  vehicleScale: 1
   difficulty: 0
   vehicles:
   - vehicleId: 0
     capacity: 4
     length: 1
     colorKey: 0
-    gridPostion: {x: 5, y: 0, z: 0}
-    direction: 3
+    gridPostion: {x: 0, y: 1, z: 0}
+    direction: 2
   - vehicleId: 1
-    capacity: 8
-    length: 3
+    capacity: 4
+    length: 1
     colorKey: 1
-    gridPostion: {x: 4, y: 0, z: 0}
-    direction: 3
+    gridPostion: {x: 1, y: 1, z: 0}
+    direction: 2
   - vehicleId: 2
     capacity: 4
     length: 1
     colorKey: 2
-    gridPostion: {x: 1, y: 0, z: 0}
+    gridPostion: {x: 0, y: 2, z: 0}
     direction: 2
   - vehicleId: 3
-    capacity: 4
-    length: 1
+    capacity: 6
+    length: 2
     colorKey: 3
-    gridPostion: {x: 0, y: 0, z: 0}
-    direction: 2
+    gridPostion: {x: 2, y: 2, z: 0}
+    direction: 1
   - vehicleId: 4
     capacity: 4
     length: 1
     colorKey: 4
-    gridPostion: {x: 5, y: 1, z: 0}
-    direction: 3
+    gridPostion: {x: 0, y: 0, z: 0}
+    direction: 1
   - vehicleId: 5
-    capacity: 8
-    length: 3
+    capacity: 4
+    length: 1
     colorKey: 5
-    gridPostion: {x: 4, y: 1, z: 0}
-    direction: 3
+    gridPostion: {x: 1, y: 0, z: 0}
+    direction: 0
   - vehicleId: 6
     capacity: 4
     length: 1
     colorKey: 0
-    gridPostion: {x: 1, y: 1, z: 0}
-    direction: 3
+    gridPostion: {x: 2, y: 0, z: 0}
+    direction: 1
   - vehicleId: 7
     capacity: 4
     length: 1
     colorKey: 1
-    gridPostion: {x: 0, y: 1, z: 0}
-    direction: 2
-  - vehicleId: 8
-    capacity: 8
-    length: 3
-    colorKey: 2
-    gridPostion: {x: 0, y: 2, z: 0}
-    direction: 2
-  - vehicleId: 9
-    capacity: 6
-    length: 2
-    colorKey: 3
-    gridPostion: {x: 3, y: 2, z: 0}
-    direction: 2
-  - vehicleId: 10
-    capacity: 4
-    length: 1
-    colorKey: 4
-    gridPostion: {x: 5, y: 2, z: 0}
-    direction: 2
-  - vehicleId: 11
-    capacity: 8
-    length: 3
-    colorKey: 5
-    gridPostion: {x: 5, y: 3, z: 0}
-    direction: 3
-  - vehicleId: 12
-    capacity: 6
-    length: 2
-    colorKey: 0
-    gridPostion: {x: 2, y: 3, z: 0}
-    direction: 3
-  - vehicleId: 13
-    capacity: 4
-    length: 1
-    colorKey: 1
-    gridPostion: {x: 0, y: 3, z: 0}
-    direction: 3
-  - vehicleId: 14
-    capacity: 8
-    length: 3
-    colorKey: 2
-    gridPostion: {x: 5, y: 4, z: 0}
-    direction: 3
-  - vehicleId: 15
-    capacity: 4
-    length: 1
-    colorKey: 3
-    gridPostion: {x: 2, y: 4, z: 0}
-    direction: 3
-  - vehicleId: 16
-    capacity: 4
-    length: 1
-    colorKey: 4
-    gridPostion: {x: 1, y: 4, z: 0}
-    direction: 3
-  - vehicleId: 17
-    capacity: 4
-    length: 1
-    colorKey: 5
-    gridPostion: {x: 0, y: 4, z: 0}
-    direction: 3
-  - vehicleId: 18
-    capacity: 8
-    length: 3
-    colorKey: 0
-    gridPostion: {x: 0, y: 5, z: 0}
-    direction: 2
-  - vehicleId: 19
-    capacity: 6
-    length: 2
-    colorKey: 1
-    gridPostion: {x: 3, y: 5, z: 0}
-    direction: 2
-  - vehicleId: 20
-    capacity: 4
-    length: 1
-    colorKey: 2
-    gridPostion: {x: 5, y: 5, z: 0}
+    gridPostion: {x: 1, y: 2, z: 0}
     direction: 2
   personGroups:
   - groupPersonId: 0
-    Count: 12
+    Count: 4
     colorKey: 4
   - groupPersonId: 1
-    Count: 10
-    colorKey: 1
-  - groupPersonId: 2
-    Count: 12
+    Count: 4
     colorKey: 2
+  - groupPersonId: 2
+    Count: 8
+    colorKey: 1
   - groupPersonId: 3
-    Count: 14
+    Count: 6
     colorKey: 3
   - groupPersonId: 4
-    Count: 20
+    Count: 4
     colorKey: 5
   - groupPersonId: 5
-    Count: 12
-    colorKey: 0
-  - groupPersonId: 6
-    Count: 12
-    colorKey: 1
-  - groupPersonId: 7
-    Count: 12
-    colorKey: 2
-  - groupPersonId: 8
-    Count: 10
+    Count: 8
     colorKey: 0

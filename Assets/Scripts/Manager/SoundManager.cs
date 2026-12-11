@@ -83,7 +83,6 @@ public class SoundManager : SingletonBase<SoundManager>
     {
         if (sfxDic.TryGetValue(nameClip, out AudioClip clip))
         {
-            Debug.Log("thuejc heine am thanh click");
             sfxSoucre.PlayOneShot(clip, sfxSoucre.volume);
         }
         else

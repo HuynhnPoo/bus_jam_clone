@@ -13,7 +13,6 @@ public class NewGameBtn : ButtonBase
 
         if (UIManager.Instance != null && UIManager.Instance.FirstUIGO != null)
         {
-        Debug.Log(GameManager.NewGame+" "+ hasPlayedBefore);
             // Lần đầu chưa chơi -> bật FirstUIGO; đã chơi rồi -> tắt FirstUIGO
             UIManager.Instance.FirstUIGO.SetActive(hasPlayedBefore);
         }

@@ -22,30 +22,30 @@ MonoBehaviour:
   difficulty: 0
   vehicles:
   - vehicleId: 0
-    capacity: 4
-    length: 1
+    capacity: 6
+    length: 2
     colorKey: 0
-    gridPostion: {x: 0, y: 0, z: 0}
-    direction: 2
+    gridPostion: {x: 1, y: 0, z: 0}
+    direction: 3
   - vehicleId: 1
     capacity: 4
     length: 1
     colorKey: 1
-    gridPostion: {x: 0, y: 1, z: 0}
+    gridPostion: {x: 1, y: 1, z: 0}
     direction: 0
   - vehicleId: 2
-    capacity: 6
-    length: 2
+    capacity: 4
+    length: 1
     colorKey: 2
-    gridPostion: {x: 1, y: 1, z: 0}
-    direction: 1
+    gridPostion: {x: 0, y: 1, z: 0}
+    direction: 0
   personGroups:
   - groupPersonId: 0
-    Count: 10
-    colorKey: 1
-  - groupPersonId: 1
-    Count: 10
+    Count: 6
     colorKey: 0
+  - groupPersonId: 1
+    Count: 4
+    colorKey: 1
   - groupPersonId: 2
-    Count: 10
+    Count: 4
     colorKey: 2

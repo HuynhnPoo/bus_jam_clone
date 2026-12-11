@@ -56,11 +56,12 @@ public class CoinCount : MonoBehaviour
             yield return null; // Chạy mượt theo từng khung hình (FPS)
         }
 
-        coinSpawner?.Spawn();
-
-        GameManager.Instance.totalCoin += GameManager.Instance.ReachedCoin;
-        PlayerPrefs.SetInt(Constans.coinSaveKey, GameManager.Instance.totalCoin);
-        PlayerPrefs.Save();
+        coinSpawner?.Spawn(() =>
+        {
+            GameManager.Instance.totalCoin += GameManager.Instance.ReachedCoin;
+            PlayerPrefs.SetInt(Constans.coinSaveKey, GameManager.Instance.totalCoin);
+            PlayerPrefs.Save();
+        });
     }
 }
 

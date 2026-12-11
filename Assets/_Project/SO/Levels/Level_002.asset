@@ -16,7 +16,7 @@ MonoBehaviour:
   height: 3
   cellSize: 2
   spacing: 1
-  levelIndex: 1
+  levelIndex: 2
   time: 60
   vehicleScale: 1
   difficulty: 0
@@ -25,45 +25,60 @@ MonoBehaviour:
     capacity: 8
     length: 3
     colorKey: 0
-    gridPostion: {x: 0, y: 2, z: 0}
-    direction: 2
+    gridPostion: {x: 2, y: 0, z: 0}
+    direction: 3
   - vehicleId: 1
     capacity: 4
     length: 1
     colorKey: 1
-    gridPostion: {x: 1, y: 0, z: 0}
+    gridPostion: {x: 1, y: 1, z: 0}
     direction: 0
   - vehicleId: 2
-    capacity: 6
-    length: 2
+    capacity: 4
+    length: 1
     colorKey: 2
-    gridPostion: {x: 2, y: 0, z: 0}
+    gridPostion: {x: 0, y: 1, z: 0}
     direction: 0
   - vehicleId: 3
     capacity: 4
     length: 1
     colorKey: 3
-    gridPostion: {x: 0, y: 0, z: 0}
+    gridPostion: {x: 2, y: 2, z: 0}
     direction: 3
   - vehicleId: 4
-    capacity: 6
-    length: 2
+    capacity: 4
+    length: 1
     colorKey: 4
-    gridPostion: {x: 0, y: 1, z: 0}
+    gridPostion: {x: 2, y: 1, z: 0}
+    direction: 1
+  - vehicleId: 5
+    capacity: 4
+    length: 1
+    colorKey: 5
+    gridPostion: {x: 0, y: 2, z: 0}
     direction: 2
+  - vehicleId: 6
+    capacity: 4
+    length: 1
+    colorKey: 0
+    gridPostion: {x: 1, y: 2, z: 0}
+    direction: 3
   personGroups:
   - groupPersonId: 0
-    Count: 6
-    colorKey: 4
-  - groupPersonId: 1
     Count: 4
     colorKey: 3
+  - groupPersonId: 1
+    Count: 12
+    colorKey: 0
   - groupPersonId: 2
-    Count: 6
+    Count: 4
     colorKey: 2
   - groupPersonId: 3
     Count: 4
-    colorKey: 1
+    colorKey: 4
   - groupPersonId: 4
-    Count: 8
-    colorKey: 0
+    Count: 4
+    colorKey: 1
+  - groupPersonId: 5
+    Count: 4
+    colorKey: 5

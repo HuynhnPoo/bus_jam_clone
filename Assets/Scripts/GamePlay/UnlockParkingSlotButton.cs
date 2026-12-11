@@ -6,8 +6,12 @@ public class UnlockParkingSlotButton : ButtonBase
 {
     protected override void OnClick()
     {
-       this.gameObject.SetActive(false);
-        GameManager.Instance.gridManager.ActiveNextSlot();
+        this.gameObject.SetActive(false);
+        LevelPlaySample.Instance.Reward.ShowingAds();
+        if (GameManager.Instance.IsUnlockSlot)
+        {
+            GameManager.Instance.gridManager.ActiveNextSlot();
+        }
     }
 
 }
