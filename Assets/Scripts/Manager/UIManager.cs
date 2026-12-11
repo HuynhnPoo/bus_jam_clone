@@ -110,8 +110,10 @@ public class UIManager : SingletonBase<UIManager>
 
     public void hideResultsGame(Action onComplete)
     {
-        secondRectTrans?.HidePopup(0.5f, Ease.Unset, onComplete);
+        secondRectTrans?.HidePopup(0.25f, Ease.Unset, onComplete);
     }
+
+    
 
     public void ActiveNextLevel()
     { if (GameManager.isWon) this.thirdUI_GO.SetActive(true); }

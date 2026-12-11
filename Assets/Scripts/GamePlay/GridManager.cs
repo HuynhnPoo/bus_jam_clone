@@ -56,6 +56,7 @@ public class GridManager : MonoBehaviour
 
     public void Spawn(LevelData levelData)
     {
+        ClearLevel();
         this.levelData = levelData;
 
         Width = levelData.width;
@@ -64,7 +65,7 @@ public class GridManager : MonoBehaviour
         // 1. Tạo logic Board (màu thật được random ở bước này)
         LevelGenerator.RebuildColorsAndPeople(levelData.vehicles, levelData.personGroups);
         Board = Board.FromLevelData(levelData);
-        
+
         defaultSlotCout = 4;
         // 2. Sinh xe
         SpawnGrid();
@@ -113,8 +114,9 @@ public class GridManager : MonoBehaviour
 
     void SpawnPersonGroup()
     {
-        int totalsGroupPerson = 0;
+
         GameManager.Instance.LinePperson.Clear();
+        int totalsGroupPerson = 0;
 
         foreach (var personGroup in levelData.personGroups)
         {
@@ -137,5 +139,24 @@ public class GridManager : MonoBehaviour
                 GameManager.Instance.LinePperson.Add(personObj);
             }
         }
+    }
+
+    void ClearLevel()
+    {
+        if (holderVehical == null) return;
+        for (int i = holderVehical.childCount-1; i >= 0; i--)
+        {
+            Destroy(holderVehical.GetChild(i).gameObject);
+        }
+
+        if (HolderPerson == null) return;
+        for (int i = holderPerson.childCount-1; i >= 0; i--)
+        {
+            Destroy(holderPerson.GetChild(i).gameObject);
+        }
+
+        GameManager.Instance.CurrentVehicle.Clear();
+        GameManager.Instance.LinePperson.Clear();
+        Board = null;
     }
 }

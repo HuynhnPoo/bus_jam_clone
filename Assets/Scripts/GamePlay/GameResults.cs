@@ -38,7 +38,7 @@ public class GameResults : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            //GameManager.isGameOver = true;
+           // GameManager.isGameOver = true;
             GameManager.isWon = true;
         }
 

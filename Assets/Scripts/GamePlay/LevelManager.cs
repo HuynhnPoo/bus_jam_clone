@@ -28,11 +28,14 @@ public class LevelManager : MonoBehaviour
     {
         GameManager.Instance.curentLevel++;  // nên chuyển vào khi won game
         LoadLevel(GameManager.Instance.curentLevel);
+
+        // cập nhật level index level
+        GameManager.Instance.LevelIndex = GameManager.Instance.curentLevel;
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        LoadLevel(1);
+        LoadLevel(GameManager.Instance.LevelIndex);
     }
 }

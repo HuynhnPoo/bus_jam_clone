@@ -6,9 +6,11 @@ public class NextLevelBtn : ButtonBase
 {
     protected override void OnClick()
     {
-
-        GameManager.Instance.gridManager.levelManager.NextLevel();
+        UIManager.Instance.hideResultsGame(() =>
+        {
+            //UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
+            GameManager.Instance.gridManager.levelManager.NextLevel();
+            UIManager.Instance.Second_UIGO.SetActive(false);
+        });
     }
-
-   
 }

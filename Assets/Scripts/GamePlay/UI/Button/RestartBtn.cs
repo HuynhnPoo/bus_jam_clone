@@ -8,6 +8,7 @@ public class RestartBtn : ButtonBase
     {
         UIManager.Instance.hideResultsGame(() =>
         {
+            UIManager.Instance.Second_UIGO.SetActive(false);
             UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
         });
     }

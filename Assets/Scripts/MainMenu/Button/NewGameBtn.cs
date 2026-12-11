@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class NewGameBtn : ButtonBase
 {
-   
+
     private void OnEnable()
     {
-       // PlayerPrefs.DeleteKey(Constans.newGameKey);
+        // PlayerPrefs.DeleteKey(Constans.newGameKey);
         bool hasPlayedBefore = PlayerPrefs.GetInt(Constans.newGameKey, 0) == 1;
         GameManager.NewGame = hasPlayedBefore;
 
@@ -29,6 +29,7 @@ public class NewGameBtn : ButtonBase
             UIManager.Instance.FirstUIGO.SetActive(false);
         }
 
+        GameManager.Instance.LevelIndex = 1;
         UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
     }
 

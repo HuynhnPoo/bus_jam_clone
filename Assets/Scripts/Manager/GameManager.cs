@@ -19,7 +19,7 @@ public class GameManager : SingletonBase<GameManager>
     public bool IsUnlockSlot { set; get; } = false;
 
     // public static bool NewGame { get; set; } = true;
-    public int LevelIndex { set; get; } = 0;
+    public int LevelIndex { set; get; } = 1;
 
     // [Header("system coin")]
     public int ReachedCoin { set; get; } = 0; //  sửa lí khi dat được khi kêt thúc game
@@ -51,18 +51,18 @@ public class GameManager : SingletonBase<GameManager>
         SceneManager.sceneLoaded += OnSceneLoad;
 
         totalCoin = PlayerPrefs.GetInt(Constans.coinSaveKey, 0);
-       // Debug.Log("toatl coin dduwojc luuw laf " + totalCoin);
+        // Debug.Log("toatl coin dduwojc luuw laf " + totalCoin);
 
         EventManager.Subscribe(EventGameType.GameOver, HanderResultStr);
         EventManager.Subscribe(EventGameType.GameWon, HanderResultStr);
 
     }
-    
-   
+
+
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.A)) Debug.Log("hien thi log"+ LinePperson.Count +" " + LinePperson[0]);
+        if (Input.GetKeyDown(KeyCode.A)) Debug.Log("hien thi log" + LinePperson.Count + " " + LinePperson[0]);
     }
 
     private void OnSceneLoad(Scene scene, LoadSceneMode sceneMode)
@@ -144,6 +144,7 @@ public class GameManager : SingletonBase<GameManager>
         Handheld.Vibrate();
 #endif
     }
+
     public void TogglePause()
     {
         CanPause = !CanPause;
@@ -153,6 +154,7 @@ public class GameManager : SingletonBase<GameManager>
         if (CanPause) EventManager.Notify(EventGameType.Pause);
         else EventManager.Notify(EventGameType.Resume);
     }
+
     void HanderResultStr()
     {
         if (isWon && !isGameOver)
@@ -169,7 +171,7 @@ public class GameManager : SingletonBase<GameManager>
 
     public bool CheckGameOver()
     {
-        int maxSlots =Mathf.Min(gridManager.DefaultSlotCout,gridManager.slotOccupants.Length);
+        int maxSlots = Mathf.Min(gridManager.DefaultSlotCout, gridManager.slotOccupants.Length);
         int occupiedSlots = 0;
 
         for (int i = 0; i < maxSlots; i++)
@@ -180,15 +182,15 @@ public class GameManager : SingletonBase<GameManager>
             }
         }
 
-        bool hasWaitingPeople =GameManager.Instance.LinePperson.Count > 0;
-       // Debug.Log(GameManager.Instance.LinePperson[0].);
+        bool hasWaitingPeople = GameManager.Instance.LinePperson.Count > 0;
+        // Debug.Log(GameManager.Instance.LinePperson[0].);
 
-        if(maxSlots<=occupiedSlots && hasWaitingPeople)
+        if (maxSlots <= occupiedSlots && hasWaitingPeople)
         {
             GameManager.isGameOver = true;
             return true;
         }
         return false;
 
-    }   
+    }
 }

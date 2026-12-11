@@ -733,7 +733,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1590,7 +1590,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2025,7 +2025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2238,7 +2238,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2676,7 +2676,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a647013fc3074d240b81ee4e9bf03abc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5621,10 +5621,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 25133191}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -201, y: 313}
-  m_SizeDelta: {x: 340.6976, y: 50}
+  m_AnchorMin: {x: 0.5, y: 0.73128134}
+  m_AnchorMax: {x: 0.5, y: 0.8408132}
+  m_AnchoredPosition: {x: -201, y: -2.5}
+  m_SizeDelta: {x: 340.6976, y: -71}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1505438190
 MonoBehaviour:

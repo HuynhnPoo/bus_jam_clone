@@ -56,20 +56,17 @@ public class BannerADS
 
     void BannerOnAdLoadedEvent(LevelPlayAdInfo adInfo)
     {
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdLoadedEvent With AdInfo: {adInfo}");
         Show();
     }
 
     void BannerOnAdLoadFailedEvent(LevelPlayAdError error)
     {
-        Debug.LogError($"[LevelPlaySample] Received BannerOnAdLoadFailedEvent With Error: {error}");
     }
 
     void BannerOnAdClickedEvent(LevelPlayAdInfo adInfo) { }
 
     void BannerOnAdDisplayedEvent(LevelPlayAdInfo adInfo)
     {
-        Debug.Log($"[LevelPlaySample] Received BannerOnAdDisplayedEvent With AdInfo: {adInfo}");
     }
 
     void BannerOnAdDisplayFailedEvent(LevelPlayAdInfo adInfo, LevelPlayAdError error)
