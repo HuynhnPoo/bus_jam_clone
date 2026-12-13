@@ -6,6 +6,11 @@ public class PauseBtn : ButtonBase
 {
     protected override void OnClick()
     {
-        GameManager.Instance.TogglePause();
+        UIManager.Instance.hideResultsGame(() =>
+        {
+            UIManager.Instance.Second_UIGO.SetActive(false);
+            GameManager.Instance.TogglePause();
+        });
+      
     }
 }

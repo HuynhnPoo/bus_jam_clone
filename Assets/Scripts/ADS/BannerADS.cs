@@ -1,9 +1,13 @@
-﻿using Unity.Services.LevelPlay;
+﻿using System.Threading.Tasks;
+using Unity.Services.LevelPlay;
 using UnityEngine;
 
 public class BannerADS
 {
     private LevelPlayBannerAd bannerAd;
+
+    private bool isRetrying;    // đang chờ retry thì không tạo thêm
+    private bool isDestroyed;   // đã destroy thì dừng hết
 
     public BannerADS(string adUnitId)
     {
@@ -38,6 +42,7 @@ public class BannerADS
 
     public void DestoyAds()
     {
+        isDestroyed = true;
         if (bannerAd == null) return;
 
         bannerAd.OnAdLoaded -= BannerOnAdLoadedEvent;
@@ -59,8 +64,22 @@ public class BannerADS
         Show();
     }
 
+    private async void RetryLoadAfterDelay()
+    {
+        if (isRetrying || isDestroyed) return;   // đã có 1 lượt chờ rồi
+
+        isRetrying = true;
+        await Task.Delay(5000);
+        isRetrying = false;
+
+        if (isDestroyed) return;                 // trong lúc chờ bị destroy thì thôi
+        Debug.Log("[Banner] Retry load banner...");
+        Loading();
+    }
     void BannerOnAdLoadFailedEvent(LevelPlayAdError error)
     {
+        Debug.LogWarning($"[Banner] Load failed: {error}");
+        RetryLoadAfterDelay();
     }
 
     void BannerOnAdClickedEvent(LevelPlayAdInfo adInfo) { }
@@ -72,6 +91,7 @@ public class BannerADS
     void BannerOnAdDisplayFailedEvent(LevelPlayAdInfo adInfo, LevelPlayAdError error)
     {
         Debug.LogError($"[LevelPlaySample] Received BannerOnAdDisplayFailedEvent With AdInfo: {adInfo} and Error: {error}");
+         RetryLoadAfterDelay();
     }
 
     void BannerOnAdCollapsedEvent(LevelPlayAdInfo adInfo) { }

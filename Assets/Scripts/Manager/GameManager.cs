@@ -72,18 +72,23 @@ public class GameManager : SingletonBase<GameManager>
         {
             Time.timeScale = 1;
 
-            CanPause = false;
-            isGameOver = false;
-            isWon = false;
-            curentCoin = 0;
-            IsUnlockSlot = false;
+            InitDeafault();
 
-            gridManager = FindFirstObjectByType<GridManager>();
+             gridManager = FindFirstObjectByType<GridManager>();
         }
 
         originalCameraPos = Camera.main.transform.localPosition;
 
         //if () { }
+    }
+
+   public void InitDeafault()
+    {
+        CanPause = false;
+        isGameOver = false;
+        isWon = false;
+        curentCoin = 0;
+        IsUnlockSlot = false;
     }
 
     private void OnDisable()

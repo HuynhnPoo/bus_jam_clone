@@ -6,10 +6,13 @@ public class RestartBtn : ButtonBase
 {
     protected override void OnClick()
     {
-        UIManager.Instance.hideResultsGame(() =>
-        {
-            UIManager.Instance.Second_UIGO.SetActive(false);
-            UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
-        });
+        StartCoroutine(DelayCoroutine());
+    }
+
+    IEnumerator DelayCoroutine()
+    {
+        GameManager.Instance.TogglePause();
+        yield return new WaitUntil(() => !UIManager.Instance.FirstUIGO.activeSelf);
+        UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
     }
 }

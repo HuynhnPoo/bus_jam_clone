@@ -10,23 +10,27 @@ public class LevelManager : MonoBehaviour
 
     void LoadLevel(int index)
     {
+
+        GameManager.Instance.InitDeafault();
         if (levelDatas != null && levelDatas.TotalLevels >= 0)
         {
-
             LevelData currentLevel = levelDatas.GetLevel(index); // load level
+
 
             if (currentLevel == null) return;
 
             //  Debug.Log(GameManager.Instance.gridManager == null ? "có" : "không");
 
             GameManager.Instance.gridManager.Spawn(currentLevel);
-            Debug.Log(currentLevel.name);
+            // Debug.Log(currentLevel.name);
         }
     }
 
     public void NextLevel()
     {
         GameManager.Instance.curentLevel++;  // nên chuyển vào khi won game
+
+
         LoadLevel(GameManager.Instance.curentLevel);
 
         // cập nhật level index level

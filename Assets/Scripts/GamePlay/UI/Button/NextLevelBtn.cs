@@ -8,9 +8,9 @@ public class NextLevelBtn : ButtonBase
     {
         UIManager.Instance.hideResultsGame(() =>
         {
-            //UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
-            GameManager.Instance.gridManager.levelManager.NextLevel();
             UIManager.Instance.Second_UIGO.SetActive(false);
+            UIManager.Instance.ChangeScene(UIManager.SceneType.GamePlay);
+            GameManager.Instance.gridManager.levelManager.NextLevel();
         });
     }
 }

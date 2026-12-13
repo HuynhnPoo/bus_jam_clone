@@ -114,7 +114,6 @@ public class GridManager : MonoBehaviour
 
     void SpawnPersonGroup()
     {
-
         GameManager.Instance.LinePperson.Clear();
         int totalsGroupPerson = 0;
 

@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class GameResults : MonoBehaviour
 {
-   [SerializeField] private GameObject[] _wonParticles;
- //   private bool _isGameOverNotified = false;
+    [SerializeField] private GameObject[] _wonParticles;
+    //   private bool _isGameOverNotified = false;
     private bool _canUseFirst = true;
     //private void Awake()
     //{
@@ -22,6 +22,9 @@ public class GameResults : MonoBehaviour
         EventManager.UnSubscribe(EventGameType.GameWon, OnActiveParticleWon);
     }
 
+
+
+
     public void OnActiveParticleWon()
     {
         _wonParticles[0].SetActive(true);
@@ -30,22 +33,23 @@ public class GameResults : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-
+        //_canUseFirst = true;
     }
+
 
     // Update is called once per frame
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Q))
         {
-           // GameManager.isGameOver = true;
-            GameManager.isWon = true;
+            // GameManager.isGameOver = true;
+             GameManager.isWon = true;
         }
 
-
+        Debug.Log("hien thi"+ GameManager.isGameOver +" "+GameManager.isWon+" "+_canUseFirst);
         if (GameManager.isGameOver && _canUseFirst)
         {
-            _canUseFirst=false;
+            _canUseFirst = false;
             EventManager.Notify(EventGameType.GameOver);
         }
         if (GameManager.isWon && _canUseFirst)

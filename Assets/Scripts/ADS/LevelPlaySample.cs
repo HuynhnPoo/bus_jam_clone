@@ -1,4 +1,5 @@
-﻿using Unity.Services.LevelPlay;
+﻿using System.Collections;
+using Unity.Services.LevelPlay;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -22,18 +23,18 @@ public class LevelPlaySample : SingletonBase<LevelPlaySample>
         base.Awake();
 
         if (Instance != this) return;
-        // canLoadBanner = PlayerPrefs.GetInt(Constans.PREF_NO_ADS, 0) <= 0;
+        canLoadBanner = PlayerPrefs.GetInt(Constans.PREF_NO_ADS, 0) <= 0;
 
-        Debug.Log("[LevelPlay] Enabling adapter debug logs");
-        LevelPlay.SetAdaptersDebug(true);
+        // Debug.Log("[LevelPlay] Enabling adapter debug logs");
+        //LevelPlay.SetAdaptersDebug(true);
         LevelPlay.ValidateIntegration();
         //Debug.Log("[LevelPlaySample] LevelPlay.ValidateIntegration");
         //Debug.Log($"[LevelPlaySample] Unity version {LevelPlay.UnityVersion}");
 
         //Debug.Log("[LevelPlaySample] Register initialization callbacks");
 
-        LevelPlay.SetMetaData("is_test_device", "true");
-        LevelPlay.SetMetaData("is_test_suite", "enable");
+        //LevelPlay.SetMetaData("is_test_device", "true");
+        //LevelPlay.SetMetaData("is_test_suite", "enable");
 
         LevelPlay.OnInitSuccess += SdkInitializationCompletedEvent;
         LevelPlay.OnInitFailed += SdkInitializationFailedEvent;
@@ -64,13 +65,13 @@ public class LevelPlaySample : SingletonBase<LevelPlaySample>
 
     public void Start()
     {
-       
+
 
     }
 
     void EnableAds()
     {
-       // LevelPlay.OnImpressionDataReady += ImpressionDataReadyEvent;
+        // LevelPlay.OnImpressionDataReady += ImpressionDataReadyEvent;
         Banner = new BannerADS(AdConfig.BannerAdUnitId);
         Banner.Init();
 
@@ -82,7 +83,7 @@ public class LevelPlaySample : SingletonBase<LevelPlaySample>
 
 
     }
-   
+
 
     void SdkInitializationCompletedEvent(LevelPlayConfiguration config)
     {
@@ -90,7 +91,7 @@ public class LevelPlaySample : SingletonBase<LevelPlaySample>
         //Debug.Log($"[LevelPlaySample] Received SdkInitializationCompletedEvent with Config: {config}");
         EnableAds();
 
-        LevelPlay.LaunchTestSuite();
+        // LevelPlay.LaunchTestSuite();
 
         Banner?.Loading();
         // load ads
@@ -100,9 +101,10 @@ public class LevelPlaySample : SingletonBase<LevelPlaySample>
         //if (canLoadBanner)
 
         // Banner?.Show();
-       // Banner?.Show();
+        // Banner?.Show();
         isAdsEnabled = true;
     }
+
 
     void SdkInitializationFailedEvent(LevelPlayInitError error)
     {
@@ -119,4 +121,5 @@ public class LevelPlaySample : SingletonBase<LevelPlaySample>
         LevelPlay.OnInitSuccess -= SdkInitializationCompletedEvent;
         LevelPlay.OnInitFailed -= SdkInitializationFailedEvent;
     }
+
 }

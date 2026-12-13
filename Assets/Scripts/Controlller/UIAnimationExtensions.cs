@@ -33,7 +33,7 @@ public static class UIAnimation
             .SetUpdate(true)
             .OnComplete(() =>
             {
-                rect.gameObject.SetActive(false);
+               // rect.gameObject.SetActive(false);
                 onComplete?.Invoke();
             });
     }
